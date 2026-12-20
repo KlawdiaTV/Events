@@ -335,7 +335,6 @@
       }
     ]
   },
-
   "Ori and the Blind Forest": {
     "storyCompleted": false,
     "achievements": [
@@ -636,6 +635,233 @@
       {
         "name": "Immortal",
         "description": "Complete whole game without dying",
+        "date": "",
+        "video": ""
+      }
+    ]
+  },
+  "Ori and the Will of the Wisps": {
+    "storyCompleted": false,
+    "achievements": [
+      {
+        "name": "Did I Do That?",
+        "description": "Defeat 10 Enemies using Environmental Hazards",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Juggling Act",
+        "description": "Juggle 3 or More Projectiles in the Air for Over 5 Seconds",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Bring it On",
+        "description": "Defeat 5 Enemies Without Touching the Ground",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Destiny",
+        "description": "Complete the Game",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Shrine Bright",
+        "description": "Complete all Spirit Shrines",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Fully Slotted",
+        "description": "Upgrade all Shard Slots",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Tools of the Trade",
+        "description": "Unlock all Abilities",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Mark of the Trader",
+        "description": "Complete the Trade Sequence Quest",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Mad Skills",
+        "description": "Upgrade all Abilities",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Cartographer's Protégé",
+        "description": "Buy all Maps from Lupo",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Fixer Upper",
+        "description": "Complete all Wellspring Glades Projects",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Healthy",
+        "description": "Max out Life",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Completionist",
+        "description": "Complete every Side Quest",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Powerful",
+        "description": "Max out Energy",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Shard Hunter",
+        "description": "Unlock all Shards",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Damage Spike",
+        "description": "Defeat 3 Enemies with a Single Spike",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Shard Specialist",
+        "description": "Upgrade all Shards",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Speed Demon",
+        "description": "Complete all Spirit Trials",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Lost and Found",
+        "description": "Find all Collectibles",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Hardcore Fan",
+        "description": "Complete Hard Mode",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "High and Dry",
+        "description": "Avoid Touching any Corrupted Water",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Look at the Time",
+        "description": "Complete the Game in Under 4 Hours",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Shardless",
+        "description": "Beat the Game Without Equipping a Shard",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Lightless",
+        "description": "Beat the Game Without Spending any Spirit Light",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Immortal",
+        "description": "Complete the Game without Dying",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Close Call",
+        "description": "Fend off Howl",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Take the Bug by the Horn",
+        "description": "Defeat the Horn Beetle",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Home Sweet Home",
+        "description": "Reach the Wellspring Glades",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Let the Waters Flow",
+        "description": "Clear the Watermill",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Guardian's Rest",
+        "description": "Fend off Kwolok",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Dark Triumph",
+        "description": "Fend off Mora",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Timely Demise",
+        "description": "Defeat Kwolok in Under 2 Minutes",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Icy Escape",
+        "description": "Escape the Avalanche",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Quick Sand",
+        "description": "Escape the Ruins",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Laser Brain",
+        "description": "Defeat the Willow Stone",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Stone Cold",
+        "description": "Defeat Shriek",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Untouchable",
+        "description": "Defeat Mora Without Taking any Damage",
         "date": "",
         "video": ""
       }
