@@ -642,5 +642,23 @@
     {"name":"Go Among the Stars","description":"Launch the neptune rocket","date":"","video":""},
     {"name":"\"Man's Best Friend\"","description":"Hatch and release a Cuddlefish","date":"","video":""}
   ]
+},
+"Subnautica: Below Zero": {
+  "storyCompleted": false,
+  "achievements": [
+    {"name":"Drop in the Ocean","description":"Locate your Drop Pod.","date":"","video":""},
+    {"name":"Truckin'","description":"Construct a Seatruck","date":"","video":""},
+    {"name":"Xenobiology","description":"Encounter a sapient alien lifeform.","date":"","video":""},
+    {"name":"Another Survivor","description":"Find Marguerit's home.","date":"","video":""},
+    {"name":"Pirate Radio","description":"Disable Alterra communications.","date":"","video":""},
+    {"name":"Necessary Repairs","description":"Repair the bridge.","date":"","video":""},
+    {"name":"Spy Pengling","description":"Construct a spy pengling.","date":"","video":""},
+    {"name":"Jukebox Hero","description":"Install a jukebox.","date":"","video":""},
+    {"name":"Like Riding a Bike","description":"Ride a Snowfox.","date":"","video":""},
+    {"name":"Out of Mind","description":"Construct an alien vessel.","date":"","video":""},
+    {"name":"Dressed For The Weather","description":"Construct a cold suit.","date":"","video":""},
+    {"name":"Into the Unknown","description":"Leave 4546B.","date":"","video":""},
+    {"name":"Finding the Cure","description":"Use the antidote.","date":"","video":""}
+  ]
 }
 }
