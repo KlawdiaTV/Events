@@ -319,6 +319,17 @@
       margin-top: 10px;
     }
 
+    .data-message {
+      margin-top: 15px;
+      font-size: .83rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .data-message.error {
+      color: #ffafaf;
+    }
+
     /* =========================
        LIBRARY CONTROLS
     ========================= */
@@ -601,9 +612,7 @@
 
 <body>
 
-  <!-- =========================
-       HEADER
-  ========================= -->
+  <!-- HEADER -->
 
   <header>
     <nav class="container nav" aria-label="Main navigation">
@@ -628,9 +637,7 @@
 
   <main>
 
-    <!-- =========================
-         HERO
-    ========================= -->
+    <!-- HERO -->
 
     <section class="hero">
       <div class="container">
@@ -665,9 +672,7 @@
       </div>
     </section>
 
-    <!-- =========================
-         ABOUT
-    ========================= -->
+    <!-- ABOUT -->
 
     <section class="section" id="about">
       <div class="container">
@@ -718,9 +723,7 @@
       </div>
     </section>
 
-    <!-- =========================
-         PROGRESS
-    ========================= -->
+    <!-- PROGRESS -->
 
     <section class="section section-alt" id="progress">
       <div class="container">
@@ -741,13 +744,13 @@
         <div class="stats">
 
           <div class="stat">
-            <span class="stat-value" id="totalGames">0</span>
+            <span class="stat-value" id="totalGames">16</span>
             <span class="stat-label">Games on the List</span>
           </div>
 
           <div class="stat">
             <span class="stat-value" id="playingGames">0</span>
-            <span class="stat-label">Currently Playing</span>
+            <span class="stat-label">Currently Started</span>
           </div>
 
           <div class="stat">
@@ -777,12 +780,16 @@
           <span id="progressText">0% complete</span>
         </div>
 
+        <div class="data-message"
+             id="dataMessage"
+             role="status">
+          Loading achievement progress...
+        </div>
+
       </div>
     </section>
 
-    <!-- =========================
-         GAME LIBRARY
-    ========================= -->
+    <!-- GAME LIBRARY -->
 
     <section class="section" id="games">
       <div class="container">
@@ -804,8 +811,6 @@
           </p>
 
         </div>
-
-        <!-- SEARCH & FILTERS -->
 
         <div class="controls">
 
@@ -834,7 +839,7 @@
 
             <option value="all">All Statuses</option>
             <option value="Not Started">Not Started</option>
-            <option value="Playing">Currently Playing</option>
+            <option value="Started">Started</option>
             <option value="Completed">Story Completed</option>
             <option value="100% Completed">100% Completed</option>
 
@@ -851,9 +856,7 @@
       </div>
     </section>
 
-    <!-- =========================
-         COMMUNITY INVITATION
-    ========================= -->
+    <!-- COMMUNITY INVITATION -->
 
     <section class="closing">
       <div class="container">
@@ -899,9 +902,7 @@
 
   </main>
 
-  <!-- =========================
-       FOOTER
-  ========================= -->
+  <!-- FOOTER -->
 
   <footer>
     <div class="container">
@@ -923,9 +924,7 @@
     </div>
   </footer>
 
-  <!-- =========================
-       GAME DATA AND INTERACTIVITY
-  ========================= -->
+  <!-- GAME DATA AND AUTOMATION -->
 
   <script>
     document.getElementById("year").textContent =
@@ -933,31 +932,30 @@
 
     /*
       ===========================================
-      GAME DATA
+      GAME LIBRARY
       ===========================================
 
-      STATUS OPTIONS:
+      When a game has an entry in the shared
+      achievements database, its status is
+      calculated automatically.
 
+      Games without achievement data retain
+      the status specified here.
+
+      Status options:
       "Not Started"
-      "Playing"
+      "Started"
       "Completed"
       "100% Completed"
-
-      Change status here whenever you want
-      to update a game's progress.
-
-      The first game's Achievements button now
-      opens its dedicated achievement page.
-
-      ===========================================
     */
 
     const games = [
-
       {
         title: "Clair Obscur: Expedition 33",
         genre: "Adventure",
-        status: "Not Started"
+        status: "Not Started",
+        achievementPage:
+          "Achievements/Clair-Obscur-Expedition-33/"
       },
       {
         title: "Ori and the Blind Forest",
@@ -1034,12 +1032,34 @@
         genre: "Soulslike",
         status: "Not Started"
       }
-
     ];
 
-    /* =========================
-       ELEMENT REFERENCES
-    ========================= */
+    /*
+      ===========================================
+      SHARED ACHIEVEMENT DATABASE
+      ===========================================
+
+      File location:
+      Events/data/achievements.json
+
+      Relative path from this page:
+      ../data/achievements.json
+
+      Status priority:
+
+      1. All achievements -> 100% Completed
+      2. storyCompleted -> Completed
+      3. At least one achievement -> Started
+      4. Otherwise -> Not Started
+
+      Once an achievement has a completion date,
+      the game automatically becomes Started.
+
+      The next page visit reads the latest
+      published JSON data.
+    */
+
+    const DATA_URL = "../data/achievements.json";
 
     const gameGrid =
       document.getElementById("gameGrid");
@@ -1056,13 +1076,131 @@
     const statusFilter =
       document.getElementById("statusFilter");
 
-    /* =========================
-       STATUS STYLING
-    ========================= */
+    const dataMessage =
+      document.getElementById("dataMessage");
+
+    /*
+      ===========================================
+      AUTOMATIC GAME STATUS
+      ===========================================
+    */
+
+    function calculateStatus(gameData) {
+
+      if (
+        !gameData ||
+        !Array.isArray(gameData.achievements)
+      ) {
+        return "Not Started";
+      }
+
+      const achievements = gameData.achievements;
+
+      const total = achievements.length;
+
+      const completed = achievements.filter(
+        item =>
+          typeof item.date === "string" &&
+          item.date.trim() !== ""
+      ).length;
+
+      if (total > 0 && completed === total) {
+        return "100% Completed";
+      }
+
+      if (gameData.storyCompleted === true) {
+        return "Completed";
+      }
+
+      if (completed > 0) {
+        return "Started";
+      }
+
+      return "Not Started";
+    }
+
+    /*
+      ===========================================
+      LOAD ACHIEVEMENT DATABASE
+      ===========================================
+    */
+
+    async function loadGameProgress() {
+
+      try {
+
+        const response = await fetch(
+          DATA_URL,
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            "Database request failed: " +
+            response.status
+          );
+        }
+
+        const database = await response.json();
+
+        if (
+          !database ||
+          typeof database !== "object" ||
+          Array.isArray(database)
+        ) {
+          throw new Error(
+            "Invalid achievement database."
+          );
+        }
+
+        games.forEach(game => {
+
+          if (
+            Object.prototype.hasOwnProperty.call(
+              database,
+              game.title
+            )
+          ) {
+            game.status = calculateStatus(
+              database[game.title]
+            );
+          }
+
+        });
+
+        dataMessage.textContent =
+          "Achievement progress is synced " +
+          "with The Parlor database.";
+
+        dataMessage.classList.remove("error");
+
+      } catch (error) {
+
+        console.error(
+          "Unable to load game progress:",
+          error
+        );
+
+        dataMessage.textContent =
+          "Achievement progress could not be loaded. " +
+          "Showing saved game statuses.";
+
+        dataMessage.classList.add("error");
+      }
+
+      updateProgress();
+      renderGames();
+    }
+
+    /*
+      ===========================================
+      STATUS STYLING
+      ===========================================
+    */
 
     function statusClass(status) {
 
-      if (status === "Playing") {
+      if (status === "Started") {
         return "playing";
       }
 
@@ -1077,9 +1215,11 @@
       return "";
     }
 
-    /* =========================
-       GAME CARDS
-    ========================= */
+    /*
+      ===========================================
+      GAME CARDS
+      ===========================================
+    */
 
     function renderGames() {
 
@@ -1110,7 +1250,6 @@
           matchesGenre &&
           matchesStatus
         );
-
       });
 
       gameGrid.replaceChildren();
@@ -1165,15 +1304,14 @@
           document.createElement("span");
 
         badge.className =
-          "game-status " + statusClass(game.status);
+          "game-status " +
+          statusClass(game.status);
 
         badge.textContent = game.status;
 
         bottom.appendChild(badge);
 
-        /* =========================
-           ACHIEVEMENTS BUTTON
-        ========================= */
+        /* ACHIEVEMENTS BUTTON */
 
         const achievementButton =
           document.createElement("a");
@@ -1181,22 +1319,18 @@
         achievementButton.className =
           "achievement-button";
 
-        /*
-          Clair Obscur has its own dedicated page.
-
-          The other games retain their planned
-          achievement tracker links until we
-          create their pages.
-        */
-
-        if (
-          game.title === "Clair Obscur: Expedition 33"
-        ) {
+        if (game.achievementPage) {
 
           achievementButton.href =
-            "Achievements/Clair-Obscur-Expedition-33/";
+            game.achievementPage;
 
         } else {
+
+          /*
+            Placeholder for future game trackers.
+            Their links can be assigned when
+            their achievement pages are created.
+          */
 
           achievementButton.href =
             "../Achievements/?game=" +
@@ -1224,23 +1358,24 @@
         );
 
         gameGrid.appendChild(card);
-
       });
 
       emptyState.hidden =
         filtered.length !== 0;
     }
 
-    /* =========================
-       OVERALL GAME PROGRESS
-    ========================= */
+    /*
+      ===========================================
+      OVERALL GAME PROGRESS
+      ===========================================
+    */
 
     function updateProgress() {
 
       const total = games.length;
 
-      const playing = games.filter(
-        game => game.status === "Playing"
+      const started = games.filter(
+        game => game.status === "Started"
       ).length;
 
       const completed = games.filter(
@@ -1250,7 +1385,8 @@
       ).length;
 
       const perfected = games.filter(
-        game => game.status === "100% Completed"
+        game =>
+          game.status === "100% Completed"
       ).length;
 
       const percentage = total
@@ -1263,7 +1399,7 @@
 
       document.getElementById(
         "playingGames"
-      ).textContent = playing;
+      ).textContent = started;
 
       document.getElementById(
         "completedGames"
@@ -1289,9 +1425,11 @@
       );
     }
 
-    /* =========================
-       SEARCH AND FILTER EVENTS
-    ========================= */
+    /*
+      ===========================================
+      SEARCH AND FILTER EVENTS
+      ===========================================
+    */
 
     searchInput.addEventListener(
       "input",
@@ -1308,12 +1446,14 @@
       renderGames
     );
 
-    /* =========================
-       INITIAL PAGE LOAD
-    ========================= */
+    /*
+      ===========================================
+      INITIAL PAGE LOAD
+      ===========================================
+    */
 
-    updateProgress();
     renderGames();
+    loadGameProgress();
 
   </script>
 
