@@ -412,5 +412,46 @@
     {"name":"Remembrance","description":"Complete chapter 15","date":"","video":""},
     {"name":"Coronation","description":"Complete chapter 16","date":"","video":""}
   ]
+}, 
+"A Plague Tale: Requiem": {
+  "storyCompleted": false,
+  "achievements": [
+    {"name":"Improved crossbow","description":"Fully upgrade the crossbow","date":"","video":""},
+    {"name":"Effective instruments","description":"Fully upgrade the instruments","date":"","video":""},
+    {"name":"Handful of pockets","description":"Fully upgrade the gear","date":"","video":""},
+    {"name":"Not a toy anymore","description":"Fully upgrade the sling","date":"","video":""},
+    {"name":"Pocket laboratory","description":"Fully upgrade the alchemy","date":"","video":""},
+    {"name":"Fighter","description":"Fully improve the Aggressive skills","date":"","video":""},
+    {"name":"Herbalist","description":"Find all flowers","date":"","video":""},
+    {"name":"Sneaky","description":"Fully improve the Prudence skills","date":"","video":""},
+    {"name":"Ornithologist","description":"Find all feathers","date":"","video":""},
+    {"name":"Immortal memories","description":"Recall all souvenirs","date":"","video":""},
+    {"name":"Explorer","description":"Open all the secret chests","date":"","video":""},
+    {"name":"Malignant","description":"Fully improve the Opportunism skills","date":"","video":""},
+    {"name":"Under a New Sun","description":"Complete chapter 1","date":"","video":""},
+    {"name":"Newcomers","description":"Complete chapter 2","date":"","video":""},
+    {"name":"A Burden of Blood","description":"Complete chapter 3","date":"","video":""},
+    {"name":"Protector's Duty","description":"Complete chapter 4","date":"","video":""},
+    {"name":"In our Wake","description":"Complete chapter 5","date":"","video":""},
+    {"name":"Alchemist","description":"Craft 100 ammunitions","date":"","video":""},
+    {"name":"Leaving all Behind","description":"Complete chapter 6","date":"","video":""},
+    {"name":"Felons","description":"Complete chapter 7","date":"","video":""},
+    {"name":"A Sea of Promises","description":"Complete chapter 8","date":"","video":""},
+    {"name":"Tales and Revelations","description":"Complete chapter 9","date":"","video":""},
+    {"name":"Bloodline","description":"Complete chapter 10","date":"","video":""},
+    {"name":"The Cradle of Centuries","description":"Complete chapter 11","date":"","video":""},
+    {"name":"The Life We Deserve","description":"Complete chapter 12","date":"","video":""},
+    {"name":"Nothing Left","description":"Complete chapter 13","date":"","video":""},
+    {"name":"Healing our Wounds","description":"Complete chapter 14","date":"","video":""},
+    {"name":"Dying Sun","description":"Complete chapter 15","date":"","video":""},
+    {"name":"King Hugo","description":"Complete chapter 16","date":"","video":""},
+    {"name":"Knights!","description":"Complete all chapters","date":"","video":""},
+    {"name":"Night guard","description":"Extinguish 40 fires","date":"","video":""},
+    {"name":"Perfect shot","description":"Shoot all the pine cones","date":"","video":""},
+    {"name":"Mercy","description":"Don't kill the guard on the docks","date":"","video":""},
+    {"name":"Perfect throw","description":"Successfully complete all throws in the Crowns game","date":"","video":""},
+    {"name":"Old protector","description":"Interact with all the old protector’s items in the sanctuary","date":"","video":""}
+  ]
+}
 }
 }
