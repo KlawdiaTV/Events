@@ -8,7 +8,6 @@
   <meta name="description" content="KlawdiaTV's 2027 Backlog Adventures — games, achievements, progress and an ambitious gaming journey.">
   <title>Backlog Adventures | The Parlor</title>
 
-  <!-- THE PARLOR FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -924,7 +923,9 @@
     </div>
   </footer>
 
-  <!-- GAME DATA AND AUTOMATION -->
+  <!-- =========================
+       GAME DATA AND AUTOMATION
+  ========================= -->
 
   <script>
     document.getElementById("year").textContent =
@@ -935,18 +936,18 @@
       GAME LIBRARY
       ===========================================
 
-      When a game has an entry in the shared
-      achievements database, its status is
-      calculated automatically.
+      IMPORTANT:
 
-      Games without achievement data retain
-      the status specified here.
+      Each game is separated by commas.
 
-      Status options:
-      "Not Started"
-      "Started"
-      "Completed"
-      "100% Completed"
+      Games with dedicated achievement pages
+      have an achievementPage property.
+
+      Games without dedicated pages will not
+      display an Achievements button yet.
+
+      Achievement data comes from the shared
+      JSON database, not this list.
     */
 
     const games = [
@@ -954,15 +955,14 @@
         title: "Clair Obscur: Expedition 33",
         genre: "Adventure",
         status: "Not Started",
-        achievementPage:
-          "Achievements/Clair-Obscur-Expedition-33/"
+        achievementPage: "Achievements/Clair-Obscur-Expedition-33/"
       },
-{
-  title: "Ori and the Blind Forest",
-  genre: "Adventure",
-  status: "Not Started",
-  achievementPage: "Achievements/Ori-and-the-Blind-Forest/"
-},
+      {
+        title: "Ori and the Blind Forest",
+        genre: "Adventure",
+        status: "Not Started",
+        achievementPage: "Achievements/Ori-and-the-Blind-Forest/"
+      },
       {
         title: "Ori and the Will of the Wisps",
         genre: "Adventure",
@@ -1040,24 +1040,24 @@
       SHARED ACHIEVEMENT DATABASE
       ===========================================
 
-      File location:
+      File:
       Events/data/achievements.json
 
-      Relative path from this page:
-      ../data/achievements.json
+      Game status is calculated automatically:
 
-      Status priority:
+      0 achievements:
+      Not Started
 
-      1. All achievements -> 100% Completed
-      2. storyCompleted -> Completed
-      3. At least one achievement -> Started
-      4. Otherwise -> Not Started
+      At least 1 achievement:
+      Started
 
-      Once an achievement has a completion date,
-      the game automatically becomes Started.
+      Story completed:
+      Completed
 
-      The next page visit reads the latest
-      published JSON data.
+      All achievements:
+      100% Completed
+
+      The most advanced status takes priority.
     */
 
     const DATA_URL = "../data/achievements.json";
@@ -1082,7 +1082,7 @@
 
     /*
       ===========================================
-      AUTOMATIC GAME STATUS
+      CALCULATE GAME STATUS
       ===========================================
     */
 
@@ -1099,11 +1099,12 @@
 
       const total = achievements.length;
 
-      const completed = achievements.filter(
-        item =>
+      const completed = achievements.filter(item => {
+        return (
           typeof item.date === "string" &&
           item.date.trim() !== ""
-      ).length;
+        );
+      }).length;
 
       if (total > 0 && completed === total) {
         return "100% Completed";
@@ -1218,7 +1219,7 @@
 
     /*
       ===========================================
-      GAME CARDS
+      CREATE GAME CARDS
       ===========================================
     */
 
@@ -1314,40 +1315,36 @@
 
         /* ACHIEVEMENTS BUTTON */
 
-        const achievementButton =
-          document.createElement("a");
+        /*
+          Only display an Achievements button
+          when that game's dedicated tracker
+          has been created.
 
-        achievementButton.className =
-          "achievement-button";
+          This avoids broken links for games
+          whose pages are not ready yet.
+        */
 
         if (game.achievementPage) {
+
+          const achievementButton =
+            document.createElement("a");
+
+          achievementButton.className =
+            "achievement-button";
 
           achievementButton.href =
             game.achievementPage;
 
-        } else {
+          achievementButton.textContent =
+            "Achievements";
 
-          /*
-            Placeholder for future game trackers.
-            Their links can be assigned when
-            their achievement pages are created.
-          */
+          achievementButton.setAttribute(
+            "aria-label",
+            "View achievements for " + game.title
+          );
 
-          achievementButton.href =
-            "../Achievements/?game=" +
-            encodeURIComponent(game.title);
-
+          bottom.appendChild(achievementButton);
         }
-
-        achievementButton.textContent =
-          "Achievements";
-
-        achievementButton.setAttribute(
-          "aria-label",
-          "View achievements for " + game.title
-        );
-
-        bottom.appendChild(achievementButton);
 
         /* ASSEMBLE CARD */
 
