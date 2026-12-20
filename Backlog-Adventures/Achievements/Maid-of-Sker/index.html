@@ -1,1 +1,1227 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0c14">
+  <meta name="description" content="KlawdiaTV's Maid of Sker achievement tracker, including Base Game and Challenges achievements.">
+
+  <title>Maid of Sker Achievements | The Parlor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0c14;
+      --surface: #151625;
+      --surface-2: #1a2340;
+      --purple: #a755f7;
+      --purple-light: #c48cff;
+      --text: #f8f4ef;
+      --muted: #b8b4c5;
+      --border: rgba(248,244,239,.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .purple {
+      color: var(--purple-light);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12,12,20,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: #cc9fff;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-light);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      text-align: center;
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(
+          ellipse at 50% 15%,
+          rgba(127,9,194,.3),
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          rgba(20,87,141,.2),
+          transparent 55%
+        );
+    }
+
+    .eyebrow {
+      color: #d3a7ff;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.7rem);
+      line-height: 1.2;
+      margin: 24px auto;
+      max-width: 1000px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      line-height: 1.35;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(196,140,255,.55);
+      color: var(--text);
+      font-size: .87rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:hover {
+      background: rgba(167,85,247,.15);
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 12px 0 18px;
+    }
+
+    .section-heading p {
+      max-width: 750px;
+      margin: auto;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-style: italic;
+    }
+
+    /* =========================
+       STATISTICS
+    ========================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      color: var(--purple-light);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* =========================
+       PROGRESS
+    ========================= */
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #292438;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7f09c2, #c48cff);
+      transition: width .3s;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* =========================
+       CATEGORY OVERVIEW
+    ========================= */
+
+    .category-overview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .category-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .category-card h3 {
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: .85rem;
+      margin: 0;
+    }
+
+    .category-count {
+      color: var(--purple-light);
+      font-weight: 700;
+      margin-top: 12px !important;
+    }
+
+    /* =========================
+       SEARCH AND FILTERS
+    ========================= */
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 45px 0 25px;
+    }
+
+    .controls input,
+    .controls select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font: inherit;
+      font-size: .9rem;
+    }
+
+    .controls input {
+      flex: 1 1 230px;
+      min-width: 0;
+    }
+
+    .controls select {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .controls input::placeholder {
+      color: var(--muted);
+    }
+
+    /* =========================
+       ACHIEVEMENT TABLE
+    ========================= */
+
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-2);
+    }
+
+    th {
+      color: var(--purple-light);
+      font-size: .85rem;
+      padding: 20px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: rgba(167,85,247,.05);
+    }
+
+    .achievement-title {
+      display: block;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .achievement-description {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 400;
+    }
+
+    .category-tag {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 3px 9px;
+      border: 1px solid rgba(196,140,255,.35);
+      border-radius: 999px;
+      color: var(--purple-light);
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .category-tag.challenge {
+      border-color: rgba(240,185,95,.35);
+      color: #f0c98e;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #d3a7ff;
+      background: rgba(167,85,247,.1);
+      border: 1px solid rgba(196,140,255,.3);
+    }
+
+    .status.completed {
+      color: #8fe4ae;
+      background: rgba(69,185,126,.12);
+      border-color: rgba(69,185,126,.35);
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border: 1px solid rgba(196,140,255,.5);
+      border-radius: 999px;
+      color: var(--purple-light);
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .video-link:hover {
+      background: rgba(167,85,247,.15);
+    }
+
+    .empty-state {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    footer a {
+      color: var(--purple-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 10px 15px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .content {
+        padding: 60px 0;
+      }
+
+      th, td {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 20px 10px;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .stat-label {
+        font-size: .72rem;
+      }
+
+      .category-overview {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button,
+      .progress-fill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="container nav">
+
+      <a class="brand"
+         href="https://klawdiatv.github.io/The-Parlor/">
+        THE <span>PARLOR</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../../">All Events</a>
+        <a href="../../">Backlog Adventures</a>
+        <a href="#achievements">Achievements</a>
+        <a href="https://klawdiatv.github.io/The-Parlor/">
+          Main Website
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="eyebrow">
+          THE PARLOR · ACHIEVEMENT HUNTING
+        </div>
+
+        <h1>
+          MAID OF <span class="purple">SKER</span>
+        </h1>
+
+        <p class="subtitle">
+          A haunted hotel, a terrible survival instinct,
+          and 30 achievements standing between me and 100%.
+          What could possibly go wrong?
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="#achievements">
+            View Achievements
+          </a>
+
+          <a class="button" href="../../">
+            Back to Backlog Adventures
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENT TRACKER -->
+
+    <section class="content" id="achievements">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            01 / THE ACHIEVEMENT LOG
+          </div>
+
+          <h2>
+            Achievement
+            <span class="purple">Tracker</span>
+          </h2>
+
+          <p>
+            From surviving the Sker Mansion to tackling
+            the challenges. Apparently, one horrifying
+            experience wasn't enough.
+          </p>
+
+        </div>
+
+        <!-- OVERALL STATISTICS -->
+
+        <div class="stats">
+
+          <div class="stat">
+            <span class="stat-number"
+                  id="totalAchievements">—</span>
+            <span class="stat-label">
+              Total Achievements
+            </span>
+          </div>
+
+          <div class="stat">
+            <span class="stat-number"
+                  id="completedAchievements">—</span>
+            <span class="stat-label">
+              Completed
+            </span>
+          </div>
+
+          <div class="stat">
+            <span class="stat-number"
+                  id="completionPercentage">—</span>
+            <span class="stat-label">
+              Completion
+            </span>
+          </div>
+
+        </div>
+
+        <!-- OVERALL PROGRESS -->
+
+        <div class="progress-track"
+             id="progressTrack"
+             role="progressbar"
+             aria-label="Achievement progress"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
+
+          <div class="progress-fill"
+               id="progressFill"></div>
+
+        </div>
+
+        <div class="progress-text">
+          <span>Achievement Hunting Progress</span>
+          <span id="progressLabel">Loading...</span>
+        </div>
+
+        <!-- CATEGORY OVERVIEW -->
+
+        <div class="category-overview">
+
+          <div class="category-card">
+            <h3>Base Game</h3>
+            <p>
+              Story, exploration, collectibles,
+              and survival.
+            </p>
+            <p class="category-count"
+               id="baseProgress">Loading...</p>
+          </div>
+
+          <div class="category-card">
+            <h3>Challenges</h3>
+            <p>
+              Challenge clears, A* grades,
+              and special objectives.
+            </p>
+            <p class="category-count"
+               id="challengeProgress">Loading...</p>
+          </div>
+
+        </div>
+
+        <!-- SEARCH & FILTERS -->
+
+        <div class="controls">
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search achievements..."
+            aria-label="Search achievements">
+
+          <select
+            id="categoryFilter"
+            aria-label="Filter by achievement category">
+
+            <option value="all">
+              All Categories
+            </option>
+
+            <option value="Base Game">
+              Base Game
+            </option>
+
+            <option value="Challenges">
+              Challenges
+            </option>
+
+          </select>
+
+          <select
+            id="statusFilter"
+            aria-label="Filter by achievement status">
+
+            <option value="all">
+              All Achievements
+            </option>
+
+            <option value="completed">
+              Completed
+            </option>
+
+            <option value="not-completed">
+              Not Completed
+            </option>
+
+            <option value="video">
+              With Video
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- DATA STATUS MESSAGE -->
+
+        <div class="empty-state"
+             id="dataMessage"
+             role="status">
+          Loading achievements...
+        </div>
+
+        <!-- ACHIEVEMENT TABLE -->
+
+        <div class="table-container"
+             id="tableContainer"
+             hidden>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Achievement</th>
+                <th>Status</th>
+                <th>Date Completed</th>
+                <th>Video</th>
+              </tr>
+            </thead>
+
+            <tbody id="achievementTable"></tbody>
+          </table>
+
+        </div>
+
+        <div class="empty-state"
+             id="emptyState"
+             hidden>
+          No achievements match your search.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <p>
+        &copy; <span id="year"></span>
+        The Parlor · KlawdiaTV
+      </p>
+
+      <p>
+        Made with coffee, questionable decisions,
+        and a little bit of chaos.
+      </p>
+
+      <p>
+        <a href="../../">
+          Return to Backlog Adventures
+        </a>
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- SHARED ACHIEVEMENT TRACKER -->
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    /*
+      ===========================================
+      SHARED DATABASE
+
+      All Maid of Sker achievements load from:
+
+      Events/data/achievements.json
+
+      Game key: "Maid of Sker"
+
+      The category field identifies:
+      - Base Game
+      - Challenges
+
+      Do not duplicate achievement data here.
+      ===========================================
+    */
+
+    const GAME_NAME = "Maid of Sker";
+
+    const DATA_URL =
+      "../../../data/achievements.json";
+
+    let achievements = [];
+
+    const table =
+      document.getElementById("achievementTable");
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+    const categoryFilter =
+      document.getElementById("categoryFilter");
+
+    const statusFilter =
+      document.getElementById("statusFilter");
+
+    const emptyState =
+      document.getElementById("emptyState");
+
+    const dataMessage =
+      document.getElementById("dataMessage");
+
+    const tableContainer =
+      document.getElementById("tableContainer");
+
+    function isCompleted(item) {
+      return (
+        typeof item.date === "string" &&
+        item.date.trim() !== ""
+      );
+    }
+
+    /*
+      ===========================================
+      SAFE YOUTUBE LINKS
+    */
+
+    function safeVideoUrl(raw) {
+      if (!raw) return null;
+
+      try {
+        const url = new URL(raw);
+        const host = url.hostname.toLowerCase();
+
+        if (
+          url.protocol === "https:" &&
+          (
+            host === "youtube.com" ||
+            host.endsWith(".youtube.com") ||
+            host === "youtu.be"
+          )
+        ) {
+          return url.href;
+        }
+      } catch (error) {
+        return null;
+      }
+
+      return null;
+    }
+
+    /*
+      ===========================================
+      DATE FORMATTING
+    */
+
+    function formatDate(date) {
+      if (!date) return "—";
+
+      const parts = date.split("-");
+
+      if (parts.length === 3) {
+        return (
+          parts[2] + "/" +
+          parts[1] + "/" +
+          parts[0]
+        );
+      }
+
+      return date;
+    }
+
+    /*
+      ===========================================
+      TABLE HELPERS
+    */
+
+    function createCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+      return cell;
+    }
+
+    /*
+      ===========================================
+      UPDATE PROGRESS
+    */
+
+    function updateProgress() {
+      const total = achievements.length;
+
+      const completed =
+        achievements.filter(isCompleted).length;
+
+      const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+      document.getElementById(
+        "totalAchievements"
+      ).textContent = total;
+
+      document.getElementById(
+        "completedAchievements"
+      ).textContent = completed;
+
+      document.getElementById(
+        "completionPercentage"
+      ).textContent = percentage + "%";
+
+      document.getElementById(
+        "progressFill"
+      ).style.width = percentage + "%";
+
+      document.getElementById(
+        "progressLabel"
+      ).textContent = completed + " / " + total;
+
+      document.getElementById(
+        "progressTrack"
+      ).setAttribute(
+        "aria-valuenow",
+        percentage
+      );
+
+      updateCategoryProgress(
+        "Base Game",
+        "baseProgress"
+      );
+
+      updateCategoryProgress(
+        "Challenges",
+        "challengeProgress"
+      );
+    }
+
+    /*
+      ===========================================
+      CATEGORY STATISTICS
+    */
+
+    function updateCategoryProgress(category, elementId) {
+      const items = achievements.filter(
+        item => item.category === category
+      );
+
+      const completed =
+        items.filter(isCompleted).length;
+
+      document.getElementById(
+        elementId
+      ).textContent =
+        completed + " / " +
+        items.length + " Completed";
+    }
+
+    /*
+      ===========================================
+      RENDER ACHIEVEMENTS
+    */
+
+    function renderAchievements() {
+      const search =
+        searchInput.value.trim().toLowerCase();
+
+      const category = categoryFilter.value;
+      const status = statusFilter.value;
+
+      const filtered = achievements.filter(item => {
+        const name = String(item.name || "");
+        const description =
+          String(item.description || "");
+
+        const matchesSearch =
+          name.toLowerCase().includes(search) ||
+          description.toLowerCase().includes(search);
+
+        const matchesCategory =
+          category === "all" ||
+          item.category === category;
+
+        const completed = isCompleted(item);
+        let matchesStatus = true;
+
+        if (status === "completed") {
+          matchesStatus = completed;
+        }
+
+        if (status === "not-completed") {
+          matchesStatus = !completed;
+        }
+
+        if (status === "video") {
+          matchesStatus = Boolean(
+            safeVideoUrl(item.video)
+          );
+        }
+
+        return (
+          matchesSearch &&
+          matchesCategory &&
+          matchesStatus
+        );
+      });
+
+      table.replaceChildren();
+
+      filtered.forEach(item => {
+        const row = document.createElement("tr");
+
+        /* ACHIEVEMENT NAME + DESCRIPTION */
+
+        const nameCell = document.createElement("td");
+
+        const title = document.createElement("span");
+        title.className = "achievement-title";
+        title.textContent = item.name || "";
+
+        const description = document.createElement("span");
+        description.className = "achievement-description";
+        description.textContent = item.description || "";
+
+        const categoryTag = document.createElement("span");
+        categoryTag.className =
+          "category-tag" +
+          (item.category === "Challenges" ? " challenge" : "");
+
+        categoryTag.textContent =
+          item.category || "Base Game";
+
+        nameCell.append(title, description, categoryTag);
+        row.appendChild(nameCell);
+
+        /* STATUS */
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        const completed = isCompleted(item);
+
+        badge.className =
+          "status" +
+          (completed ? " completed" : "");
+
+        badge.textContent =
+          completed ? "Completed" : "Not Completed";
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        /* COMPLETION DATE */
+
+        createCell(row, formatDate(item.date));
+
+        /* YOUTUBE VIDEO */
+
+        const videoCell = document.createElement("td");
+        const videoUrl = safeVideoUrl(item.video);
+
+        if (videoUrl) {
+          const link = document.createElement("a");
+          link.className = "video-link";
+          link.href = videoUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Watch Video";
+
+          videoCell.appendChild(link);
+        } else {
+          videoCell.textContent = "—";
+        }
+
+        row.appendChild(videoCell);
+        table.appendChild(row);
+      });
+
+      emptyState.hidden = filtered.length !== 0;
+    }
+
+    /*
+      ===========================================
+      LOAD THE DATABASE
+    */
+
+    async function loadAchievements() {
+      try {
+        const response = await fetch(
+          DATA_URL,
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            "Database request failed: " +
+            response.status
+          );
+        }
+
+        const database = await response.json();
+        const gameData = database[GAME_NAME];
+
+        if (
+          !gameData ||
+          !Array.isArray(gameData.achievements)
+        ) {
+          throw new Error(
+            "Maid of Sker achievements not found."
+          );
+        }
+
+        achievements = gameData.achievements;
+
+        updateProgress();
+        renderAchievements();
+
+        dataMessage.hidden = true;
+        tableContainer.hidden = false;
+
+      } catch (error) {
+        console.error(
+          "Unable to load achievements:",
+          error
+        );
+
+        dataMessage.textContent =
+          "Unable to load achievements. " +
+          "Please check achievements.json " +
+          "and refresh this page.";
+
+        tableContainer.hidden = true;
+      }
+    }
+
+    /*
+      ===========================================
+      SEARCH AND FILTER EVENTS
+    */
+
+    searchInput.addEventListener(
+      "input",
+      renderAchievements
+    );
+
+    categoryFilter.addEventListener(
+      "change",
+      renderAchievements
+    );
+
+    statusFilter.addEventListener(
+      "change",
+      renderAchievements
+    );
+
+    /*
+      ===========================================
+      INITIAL PAGE LOAD
+    */
+
+    loadAchievements();
+  </script>
+
+</body>
+</html>
