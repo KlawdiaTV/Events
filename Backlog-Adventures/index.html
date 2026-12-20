@@ -25,7 +25,9 @@
       --border: rgba(248,244,239,.14);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -44,7 +46,9 @@
       font-family: 'Cinzel', Georgia, serif;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
 
     a:focus-visible,
     button:focus-visible,
@@ -59,9 +63,13 @@
       margin: auto;
     }
 
-    .purple { color: var(--purple-light); }
+    .purple {
+      color: var(--purple-light);
+    }
 
-    /* HEADER */
+    /* =========================
+       HEADER
+    ========================= */
 
     header {
       position: sticky;
@@ -86,7 +94,9 @@
       font-weight: 800;
     }
 
-    .brand span { color: #cc9fff; }
+    .brand span {
+      color: #cc9fff;
+    }
 
     .nav-links {
       display: flex;
@@ -100,18 +110,28 @@
       text-decoration: none;
     }
 
-    .nav-links a:hover { color: var(--purple-light); }
+    .nav-links a:hover {
+      color: var(--purple-light);
+    }
 
-    /* HERO */
+    /* =========================
+       HERO
+    ========================= */
 
     .hero {
       padding: 105px 0 90px;
       text-align: center;
       background:
-        radial-gradient(ellipse at 50% 10%,
-          rgba(127,9,194,.3), transparent 60%),
-        radial-gradient(ellipse at 100% 100%,
-          rgba(20,87,141,.22), transparent 55%);
+        radial-gradient(
+          ellipse at 50% 10%,
+          rgba(127,9,194,.3),
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          rgba(20,87,141,.22),
+          transparent 55%
+        );
     }
 
     .eyebrow {
@@ -162,7 +182,9 @@
       transition: transform .2s, background .2s;
     }
 
-    .button:hover { transform: translateY(-2px); }
+    .button:hover {
+      transform: translateY(-2px);
+    }
 
     .button-primary {
       background: var(--purple);
@@ -170,9 +192,13 @@
       color: white;
     }
 
-    .button-primary:hover { background: #7f09c2; }
+    .button-primary:hover {
+      background: #7f09c2;
+    }
 
-    /* SECTIONS */
+    /* =========================
+       SECTIONS
+    ========================= */
 
     .section {
       padding: 85px 0;
@@ -205,15 +231,19 @@
       margin: 0;
     }
 
-    /* ABOUT THE ADVENTURE */
+    /* =========================
+       ABOUT THE ADVENTURE
+    ========================= */
 
     .intro-panel {
       max-width: 850px;
       margin: 0 auto;
       padding: 38px;
-      background: linear-gradient(135deg,
+      background: linear-gradient(
+        135deg,
         rgba(127,9,194,.12),
-        rgba(26,35,64,.25));
+        rgba(26,35,64,.25)
+      );
       border: 1px solid var(--border);
       border-radius: 22px;
       text-align: center;
@@ -224,9 +254,13 @@
       margin: 0 0 18px;
     }
 
-    .intro-panel p:last-child { margin-bottom: 0; }
+    .intro-panel p:last-child {
+      margin-bottom: 0;
+    }
 
-    /* PROGRESS STATS */
+    /* =========================
+       PROGRESS STATS
+    ========================= */
 
     .stats {
       display: grid;
@@ -285,7 +319,9 @@
       margin-top: 10px;
     }
 
-    /* LIBRARY CONTROLS */
+    /* =========================
+       LIBRARY CONTROLS
+    ========================= */
 
     .controls {
       display: flex;
@@ -319,7 +355,9 @@
       color: var(--muted);
     }
 
-    /* GAME CARDS */
+    /* =========================
+       GAME CARDS
+    ========================= */
 
     .game-grid {
       display: grid;
@@ -332,8 +370,11 @@
       flex-direction: column;
       padding: 26px;
       background:
-        linear-gradient(145deg,
-          rgba(167,85,247,.08), transparent 70%),
+        linear-gradient(
+          145deg,
+          rgba(167,85,247,.08),
+          transparent 70%
+        ),
         var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -377,6 +418,7 @@
       color: #d3a7ff;
       font-size: .72rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .game-status.playing {
@@ -397,6 +439,35 @@
       border-color: rgba(235,185,78,.35);
     }
 
+    /* NEW: ACHIEVEMENTS BUTTON */
+
+    .achievement-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      min-height: 32px;
+      border-radius: 999px;
+      background: var(--purple);
+      border: 1px solid var(--purple-light);
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, transform .2s;
+    }
+
+    .achievement-button:hover {
+      background: #7f09c2;
+      transform: translateY(-2px);
+    }
+
+    .achievement-button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
     .empty-state {
       text-align: center;
       color: var(--muted);
@@ -405,7 +476,13 @@
       border-radius: 18px;
     }
 
-    /* FINAL INVITATION */
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    /* =========================
+       FINAL INVITATION
+    ========================= */
 
     .closing {
       text-align: center;
@@ -431,7 +508,9 @@
       max-width: 680px;
     }
 
-    /* FOOTER */
+    /* =========================
+       FOOTER
+    ========================= */
 
     footer {
       border-top: 1px solid var(--border);
@@ -446,11 +525,22 @@
       text-decoration: none;
     }
 
-    footer a:hover { text-decoration: underline; }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
 
     @media (max-width: 900px) {
-      .game-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 600px) {
@@ -465,26 +555,58 @@
         gap: 10px 15px;
       }
 
-      .nav-links a { font-size: .8rem; }
-      .hero { padding: 75px 0; }
-      .section { padding: 60px 0; }
-      .game-grid { grid-template-columns: 1fr; }
-      .intro-panel { padding: 26px 20px; }
-      .controls select { flex: 1 1 150px; }
-      .stat-value { font-size: 1.65rem; }
-      .container { width: min(100% - 28px, 1120px); }
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-panel {
+        padding: 26px 20px;
+      }
+
+      .controls select {
+        flex: 1 1 150px;
+      }
+
+      .stat-value {
+        font-size: 1.65rem;
+      }
+
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button, .progress-fill { transition: none; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button,
+      .achievement-button,
+      .progress-fill {
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+  <!-- =========================
+       HEADER
+  ========================= -->
 
   <header>
     <nav class="container nav" aria-label="Main navigation">
@@ -509,7 +631,9 @@
 
   <main>
 
-    <!-- HERO -->
+    <!-- =========================
+         HERO
+    ========================= -->
 
     <section class="hero">
       <div class="container">
@@ -530,18 +654,23 @@
         </p>
 
         <div class="button-row">
+
           <a class="button button-primary" href="#games">
             Explore the Games
           </a>
+
           <a class="button" href="#progress">
             Track the Adventure
           </a>
+
         </div>
 
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- =========================
+         ABOUT
+    ========================= -->
 
     <section class="section" id="about">
       <div class="container">
@@ -579,8 +708,10 @@
           </p>
 
           <p>
-            <strong>No deadlines. No speedrunning.
-            No unnecessary pressure.</strong>
+            <strong>
+              No deadlines. No speedrunning.
+              No unnecessary pressure.
+            </strong>
             Just enjoying the games, one adventure
             at a time, with The Parlor along for the ride.
           </p>
@@ -590,7 +721,9 @@
       </div>
     </section>
 
-    <!-- PROGRESS -->
+    <!-- =========================
+         PROGRESS
+    ========================= -->
 
     <section class="section section-alt" id="progress">
       <div class="container">
@@ -650,14 +783,18 @@
       </div>
     </section>
 
-    <!-- GAME LIBRARY -->
+    <!-- =========================
+         GAME LIBRARY
+    ========================= -->
 
     <section class="section" id="games">
       <div class="container">
 
         <div class="section-heading">
 
-          <div class="eyebrow">03 / THE GAME COLLECTION</div>
+          <div class="eyebrow">
+            03 / THE GAME COLLECTION
+          </div>
 
           <h2>
             Games on <span class="purple">The List</span>
@@ -671,6 +808,8 @@
 
         </div>
 
+        <!-- SEARCH & FILTERS -->
+
         <div class="controls">
 
           <input
@@ -679,24 +818,34 @@
             placeholder="Search for a game..."
             aria-label="Search games">
 
-          <select id="genreFilter" aria-label="Filter by genre">
+          <select
+            id="genreFilter"
+            aria-label="Filter by genre">
+
             <option value="all">All Genres</option>
             <option value="Adventure">Adventure</option>
             <option value="Horror">Survival Horror</option>
             <option value="Action">Action</option>
-            <option value="Survival">Survival & Exploration</option>
+            <option value="Survival">Survival &amp; Exploration</option>
             <option value="Soulslike">Soulslike</option>
+
           </select>
 
-          <select id="statusFilter" aria-label="Filter by status">
+          <select
+            id="statusFilter"
+            aria-label="Filter by status">
+
             <option value="all">All Statuses</option>
             <option value="Not Started">Not Started</option>
             <option value="Playing">Currently Playing</option>
             <option value="Completed">Story Completed</option>
             <option value="100% Completed">100% Completed</option>
+
           </select>
 
         </div>
+
+        <!-- GAME CARDS GENERATED BY JAVASCRIPT -->
 
         <div class="game-grid" id="gameGrid"></div>
 
@@ -707,7 +856,9 @@
       </div>
     </section>
 
-    <!-- COMMUNITY -->
+    <!-- =========================
+         COMMUNITY INVITATION
+    ========================= -->
 
     <section class="closing">
       <div class="container">
@@ -753,7 +904,9 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- =========================
+       FOOTER
+  ========================= -->
 
   <footer>
     <div class="container">
@@ -775,26 +928,39 @@
     </div>
   </footer>
 
-  <!-- GAME DATA AND INTERACTIVITY -->
+  <!-- =========================
+       GAME DATA AND INTERACTIVITY
+  ========================= -->
 
   <script>
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
     /*
-      GAME STATUS OPTIONS:
+      ===========================================
+      GAME DATA
+      ===========================================
+
+      STATUS OPTIONS:
+
       "Not Started"
       "Playing"
       "Completed"
       "100% Completed"
 
-      Change statuses here when you make progress.
+      Change the status here whenever you
+      want to update a game's progress.
 
-      "Completed" means the main game/story is finished.
-      "100% Completed" means all your completion goals
-      for that game have been achieved.
+      The Achievements button is automatically
+      generated for every game.
 
-      New games can be added to this array later.
+      Its link points to:
+
+      Events/Achievements/?game=GAME_NAME
+
+      We will create that separate page next.
+
+      ===========================================
     */
 
     const games = [
@@ -875,74 +1041,210 @@
       }
     ];
 
-    const gameGrid = document.getElementById("gameGrid");
-    const emptyState = document.getElementById("emptyState");
-    const searchInput = document.getElementById("searchInput");
-    const genreFilter = document.getElementById("genreFilter");
-    const statusFilter = document.getElementById("statusFilter");
+    /*
+      ===========================================
+      ELEMENT REFERENCES
+      ===========================================
+    */
+
+    const gameGrid =
+      document.getElementById("gameGrid");
+
+    const emptyState =
+      document.getElementById("emptyState");
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+    const genreFilter =
+      document.getElementById("genreFilter");
+
+    const statusFilter =
+      document.getElementById("statusFilter");
+
+    /*
+      ===========================================
+      STATUS STYLING
+      ===========================================
+    */
 
     function statusClass(status) {
-      if (status === "Playing") return "playing";
-      if (status === "Completed") return "completed";
-      if (status === "100% Completed") return "perfected";
+      if (status === "Playing") {
+        return "playing";
+      }
+
+      if (status === "Completed") {
+        return "completed";
+      }
+
+      if (status === "100% Completed") {
+        return "perfected";
+      }
+
       return "";
     }
 
+    /*
+      ===========================================
+      GAME CARDS
+      ===========================================
+    */
+
     function renderGames() {
-      const search = searchInput.value.trim().toLowerCase();
-      const genre = genreFilter.value;
-      const status = statusFilter.value;
+
+      const search =
+        searchInput.value.trim().toLowerCase();
+
+      const genre =
+        genreFilter.value;
+
+      const status =
+        statusFilter.value;
 
       const filtered = games.filter(game => {
+
         const matchesSearch =
           game.title.toLowerCase().includes(search);
 
         const matchesGenre =
-          genre === "all" || game.genre === genre;
+          genre === "all" ||
+          game.genre === genre;
 
         const matchesStatus =
-          status === "all" || game.status === status;
+          status === "all" ||
+          game.status === status;
 
-        return matchesSearch && matchesGenre && matchesStatus;
+        return (
+          matchesSearch &&
+          matchesGenre &&
+          matchesStatus
+        );
+
       });
 
       gameGrid.replaceChildren();
 
       filtered.forEach(game => {
+
         const number = games.indexOf(game) + 1;
 
-        const card = document.createElement("article");
+        /* GAME CARD */
+
+        const card =
+          document.createElement("article");
+
         card.className = "game-card";
 
-        const numberEl = document.createElement("div");
+        /* GAME NUMBER */
+
+        const numberEl =
+          document.createElement("div");
+
         numberEl.className = "game-number";
+
         numberEl.textContent =
           "GAME " + String(number).padStart(2, "0");
 
-        const title = document.createElement("h3");
+        /* GAME TITLE */
+
+        const title =
+          document.createElement("h3");
+
         title.textContent = game.title;
 
-        const meta = document.createElement("div");
+        /* GAME GENRE */
+
+        const meta =
+          document.createElement("div");
+
         meta.className = "game-meta";
+
         meta.textContent = game.genre;
 
-        const bottom = document.createElement("div");
+        /* BOTTOM ROW */
+
+        const bottom =
+          document.createElement("div");
+
         bottom.className = "game-bottom";
 
-        const badge = document.createElement("span");
+        /* STATUS BADGE */
+
+        const badge =
+          document.createElement("span");
+
         badge.className =
           "game-status " + statusClass(game.status);
+
         badge.textContent = game.status;
 
         bottom.appendChild(badge);
-        card.append(numberEl, title, meta, bottom);
+
+        /*
+          =================================
+          NEW ACHIEVEMENTS BUTTON
+          =================================
+
+          Each button opens the shared
+          Achievements page and passes
+          the selected game's name.
+
+          Example:
+
+          ../Achievements/?game=Metro%202033%20Redux
+
+          The achievements page will use
+          this name to load the correct
+          achievement list.
+        */
+
+        const achievementButton =
+          document.createElement("a");
+
+        achievementButton.className =
+          "achievement-button";
+
+        achievementButton.href =
+          "../Achievements/?game=" +
+          encodeURIComponent(game.title);
+
+        achievementButton.textContent =
+          "Achievements";
+
+        achievementButton.setAttribute(
+          "aria-label",
+          "View achievements for " + game.title
+        );
+
+        bottom.appendChild(achievementButton);
+
+        /* ASSEMBLE CARD */
+
+        card.append(
+          numberEl,
+          title,
+          meta,
+          bottom
+        );
+
         gameGrid.appendChild(card);
+
       });
 
-      emptyState.hidden = filtered.length !== 0;
+      /* EMPTY SEARCH RESULTS */
+
+      emptyState.hidden =
+        filtered.length !== 0;
     }
 
+    /*
+      ===========================================
+      OVERALL GAME PROGRESS
+      ===========================================
+    */
+
     function updateProgress() {
+
       const total = games.length;
 
       const playing = games.filter(
@@ -963,34 +1265,68 @@
         ? Math.round((completed / total) * 100)
         : 0;
 
-      document.getElementById("totalGames").textContent =
-        total;
+      document.getElementById(
+        "totalGames"
+      ).textContent = total;
 
-      document.getElementById("playingGames").textContent =
-        playing;
+      document.getElementById(
+        "playingGames"
+      ).textContent = playing;
 
-      document.getElementById("completedGames").textContent =
-        completed;
+      document.getElementById(
+        "completedGames"
+      ).textContent = completed;
 
-      document.getElementById("perfectedGames").textContent =
-        perfected;
+      document.getElementById(
+        "perfectedGames"
+      ).textContent = perfected;
 
-      document.getElementById("progressFill").style.width =
-        percentage + "%";
+      document.getElementById(
+        "progressFill"
+      ).style.width = percentage + "%";
 
-      document.getElementById("progressText").textContent =
-        percentage + "% complete";
+      document.getElementById(
+        "progressText"
+      ).textContent = percentage + "% complete";
 
-      document.getElementById("progressTrack")
-        .setAttribute("aria-valuenow", percentage);
+      document.getElementById(
+        "progressTrack"
+      ).setAttribute(
+        "aria-valuenow",
+        percentage
+      );
     }
 
-    searchInput.addEventListener("input", renderGames);
-    genreFilter.addEventListener("change", renderGames);
-    statusFilter.addEventListener("change", renderGames);
+    /*
+      ===========================================
+      SEARCH AND FILTER EVENTS
+      ===========================================
+    */
+
+    searchInput.addEventListener(
+      "input",
+      renderGames
+    );
+
+    genreFilter.addEventListener(
+      "change",
+      renderGames
+    );
+
+    statusFilter.addEventListener(
+      "change",
+      renderGames
+    );
+
+    /*
+      ===========================================
+      INITIAL PAGE LOAD
+      ===========================================
+    */
 
     updateProgress();
     renderGames();
+
   </script>
 
 </body>
