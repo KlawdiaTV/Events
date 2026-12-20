@@ -1,0 +1,26 @@
+
+{
+  "Clair Obscur: Expedition 33": {
+    "storyCompleted": false,
+    "achievements": [
+      {
+        "name": "Lumière",
+        "description": "Embark on the Expedition.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Time to Spill Some Ink",
+        "description": "Break an enemy.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Overcharge",
+        "description": "With Gustave, use a fully charged Overcharge that Breaks an enemy.",
+        "date": "",
+        "video": ""
+      }
+    ]
+  }
+}
