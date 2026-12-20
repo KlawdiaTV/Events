@@ -66,6 +66,10 @@
       color: var(--purple-light);
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     /* =========================
        HEADER
     ========================= */
@@ -481,10 +485,6 @@
       padding: 35px;
       border: 1px dashed var(--border);
       border-radius: 18px;
-    }
-
-    .empty-state[hidden] {
-      display: none;
     }
 
     /* =========================
@@ -923,9 +923,7 @@
     </div>
   </footer>
 
-  <!-- =========================
-       GAME DATA AND AUTOMATION
-  ========================= -->
+  <!-- GAME LIBRARY AND AUTOMATIC TRACKING -->
 
   <script>
     document.getElementById("year").textContent =
@@ -934,20 +932,14 @@
     /*
       ===========================================
       GAME LIBRARY
+
+      All 16 games are listed below.
+
+      Only games with an achievementPage
+      property display an Achievements button.
+
+      Maid of Sker is now connected.
       ===========================================
-
-      IMPORTANT:
-
-      Each game is separated by commas.
-
-      Games with dedicated achievement pages
-      have an achievementPage property.
-
-      Games without dedicated pages will not
-      display an Achievements button yet.
-
-      Achievement data comes from the shared
-      JSON database, not this list.
     */
 
     const games = [
@@ -964,15 +956,16 @@
         achievementPage: "Achievements/Ori-and-the-Blind-Forest/"
       },
       {
-      title: "Ori and the Will of the Wisps",
-      genre: "Adventure",
-      status: "Not Started",
-      achievementPage: "Achievements/Ori-and-the-Will-of-the-Wisps/"
+        title: "Ori and the Will of the Wisps",
+        genre: "Adventure",
+        status: "Not Started",
+        achievementPage: "Achievements/Ori-and-the-Will-of-the-Wisps/"
       },
       {
         title: "Maid of Sker",
         genre: "Horror",
-        status: "Not Started"
+        status: "Not Started",
+        achievementPage: "Achievements/Maid-of-Sker/"
       },
       {
         title: "Metro 2033 Redux",
@@ -1038,27 +1031,17 @@
 
     /*
       ===========================================
-      SHARED ACHIEVEMENT DATABASE
-      ===========================================
+      ACHIEVEMENT DATABASE
 
-      File:
+      Located at:
       Events/data/achievements.json
 
-      Game status is calculated automatically:
-
-      0 achievements:
-      Not Started
-
-      At least 1 achievement:
-      Started
-
-      Story completed:
-      Completed
-
-      All achievements:
-      100% Completed
-
-      The most advanced status takes priority.
+      Game status priority:
+      1. 100% Completed
+      2. Completed
+      3. Started
+      4. Not Started
+      ===========================================
     */
 
     const DATA_URL = "../data/achievements.json";
@@ -1083,8 +1066,7 @@
 
     /*
       ===========================================
-      CALCULATE GAME STATUS
-      ===========================================
+      AUTOMATIC GAME STATUS
     */
 
     function calculateStatus(gameData) {
@@ -1124,8 +1106,7 @@
 
     /*
       ===========================================
-      LOAD ACHIEVEMENT DATABASE
-      ===========================================
+      LOAD THE SHARED DATABASE
     */
 
     async function loadGameProgress() {
@@ -1197,8 +1178,7 @@
 
     /*
       ===========================================
-      STATUS STYLING
-      ===========================================
+      STATUS COLORS
     */
 
     function statusClass(status) {
@@ -1220,8 +1200,7 @@
 
     /*
       ===========================================
-      CREATE GAME CARDS
-      ===========================================
+      GAME CARDS
     */
 
     function renderGames() {
@@ -1261,8 +1240,6 @@
 
         const number = games.indexOf(game) + 1;
 
-        /* GAME CARD */
-
         const card =
           document.createElement("article");
 
@@ -1301,7 +1278,7 @@
 
         bottom.className = "game-bottom";
 
-        /* STATUS BADGE */
+        /* GAME STATUS */
 
         const badge =
           document.createElement("span");
@@ -1314,15 +1291,11 @@
 
         bottom.appendChild(badge);
 
-        /* ACHIEVEMENTS BUTTON */
-
         /*
-          Only display an Achievements button
-          when that game's dedicated tracker
-          has been created.
+          ACHIEVEMENTS BUTTON
 
-          This avoids broken links for games
-          whose pages are not ready yet.
+          Displayed only when a game has
+          a dedicated achievement page.
         */
 
         if (game.achievementPage) {
@@ -1347,8 +1320,6 @@
           bottom.appendChild(achievementButton);
         }
 
-        /* ASSEMBLE CARD */
-
         card.append(
           numberEl,
           title,
@@ -1366,7 +1337,6 @@
     /*
       ===========================================
       OVERALL GAME PROGRESS
-      ===========================================
     */
 
     function updateProgress() {
@@ -1427,7 +1397,6 @@
     /*
       ===========================================
       SEARCH AND FILTER EVENTS
-      ===========================================
     */
 
     searchInput.addEventListener(
@@ -1448,7 +1417,6 @@
     /*
       ===========================================
       INITIAL PAGE LOAD
-      ===========================================
     */
 
     renderGames();
