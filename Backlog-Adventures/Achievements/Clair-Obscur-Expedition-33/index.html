@@ -3,28 +3,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0c14">
+  <meta name="description" content="Track KlawdiaTV's achievement hunting journey through Clair Obscur: Expedition 33.">
 
-  <title>
-    Clair Obscur: Expedition 33 Achievements | The Parlor
-  </title>
-
-  <meta name="description"
-        content="Track KlawdiaTV's achievement hunting journey through Clair Obscur: Expedition 33.">
+  <title>Clair Obscur: Expedition 33 Achievements | The Parlor</title>
 
   <!-- THE PARLOR FONTS -->
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
-
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -42,6 +30,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -50,12 +42,9 @@
       line-height: 1.65;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     h1, h2, h3, .brand {
       font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
     }
 
     a {
@@ -78,7 +67,9 @@
       color: var(--purple-light);
     }
 
-    /* HEADER */
+    /* =========================
+       HEADER
+    ========================= */
 
     header {
       position: sticky;
@@ -123,7 +114,9 @@
       color: var(--purple-light);
     }
 
-    /* HERO */
+    /* =========================
+       HERO
+    ========================= */
 
     .hero {
       text-align: center;
@@ -197,11 +190,13 @@
 
     .button-primary {
       background: var(--purple);
-      color: white;
+      color: #fff;
       border-color: var(--purple);
     }
 
-    /* MAIN CONTENT */
+    /* =========================
+       MAIN CONTENT
+    ========================= */
 
     .content {
       padding: 80px 0;
@@ -226,7 +221,9 @@
       font-style: italic;
     }
 
-    /* PROGRESS STATISTICS */
+    /* =========================
+       PROGRESS STATISTICS
+    ========================= */
 
     .stats {
       display: grid;
@@ -282,7 +279,9 @@
       gap: 15px;
     }
 
-    /* SEARCH AND FILTER */
+    /* =========================
+       SEARCH AND FILTER
+    ========================= */
 
     .controls {
       display: flex;
@@ -315,7 +314,9 @@
       color: var(--muted);
     }
 
-    /* ACHIEVEMENT TABLE */
+    /* =========================
+       ACHIEVEMENT TABLE
+    ========================= */
 
     .table-container {
       overflow-x: auto;
@@ -412,7 +413,9 @@
       display: none;
     }
 
-    /* FOOTER */
+    /* =========================
+       FOOTER
+    ========================= */
 
     footer {
       text-align: center;
@@ -577,13 +580,13 @@
 
         </div>
 
-        <!-- STATS -->
+        <!-- STATISTICS -->
 
         <div class="stats">
 
           <div class="stat">
             <span class="stat-number"
-                  id="totalAchievements">0</span>
+                  id="totalAchievements">—</span>
             <span class="stat-label">
               Total Achievements
             </span>
@@ -591,7 +594,7 @@
 
           <div class="stat">
             <span class="stat-number"
-                  id="completedAchievements">0</span>
+                  id="completedAchievements">—</span>
             <span class="stat-label">
               Completed
             </span>
@@ -599,7 +602,7 @@
 
           <div class="stat">
             <span class="stat-number"
-                  id="completionPercentage">0%</span>
+                  id="completionPercentage">—</span>
             <span class="stat-label">
               Completion
             </span>
@@ -624,7 +627,7 @@
 
         <div class="progress-text">
           <span>Achievement Hunting Progress</span>
-          <span id="progressLabel">0 / 55</span>
+          <span id="progressLabel">Loading...</span>
         </div>
 
         <!-- SEARCH & FILTER -->
@@ -637,8 +640,9 @@
             placeholder="Search achievements..."
             aria-label="Search achievements">
 
-          <select id="statusFilter"
-                  aria-label="Filter achievements">
+          <select
+            id="statusFilter"
+            aria-label="Filter achievements">
 
             <option value="all">
               All Achievements
@@ -660,9 +664,19 @@
 
         </div>
 
+        <!-- DATABASE MESSAGE -->
+
+        <div class="empty-state"
+             id="dataMessage"
+             role="status">
+          Loading achievements...
+        </div>
+
         <!-- ACHIEVEMENT TABLE -->
 
-        <div class="table-container">
+        <div class="table-container"
+             id="tableContainer"
+             hidden>
 
           <table>
             <thead>
@@ -714,7 +728,9 @@
     </div>
   </footer>
 
-  <!-- ACHIEVEMENT DATA AND LOGIC -->
+  <!-- =========================
+       SHARED ACHIEVEMENT DATABASE
+  ========================= -->
 
   <script>
     document.getElementById("year").textContent =
@@ -722,414 +738,31 @@
 
     /*
       ===========================================
-      HOW TO EDIT YOUR ACHIEVEMENTS
+      SHARED DATA SOURCE
       ===========================================
 
-      Each entry contains four fields:
+      This page loads all achievements from:
 
-      name: The achievement's name
-      description: What you need to do
-      date: The date you unlocked it
-      video: YouTube video link
-
-      Example:
-
-      {
-        name: "Lumière",
-        description: "Embark on the Expedition.",
-        date: "2027-01-15",
-        video: "https://youtu.be/YOUR_VIDEO_ID"
-      }
+      Events/data/achievements.json
 
       IMPORTANT:
-      The example date is not a real completion.
 
-      Keep date: "" for locked achievements.
-      Keep video: "" when no video is available.
+      Do not add achievement names, dates or
+      YouTube links in this HTML file.
 
-      You only need to edit the data below.
-      Everything else updates automatically.
+      Edit achievements.json instead.
+
+      Both the achievement tracker and,
+      later, the main Backlog Adventures page
+      will use that shared data.
     */
 
-    const achievements = [
+    const GAME_NAME = "Clair Obscur: Expedition 33";
 
-      {
-        name: "Lumière",
-        description: "Embark on the Expedition.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Time to Spill Some Ink",
-        description: "Break an enemy.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Overcharge",
-        description: "With Gustave, use a fully charged Overcharge that Breaks an enemy.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Paint Cage",
-        description: "Break a Paint Cage.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Weapon Upgrade",
-        description: "Upgrade a weapon once.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Lumina",
-        description: "Consume a Lumina point.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Curious",
-        description: "Witness an optional scene at camp.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Expeditioner",
-        description: "Reach level 33.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Professional",
-        description: "Defeat a boss without taking any damage.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "A Peculiar Encounter",
-        description: "Defeat the Mime in Lumière.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Trailbreaker",
-        description: "Reach level 66.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Weapon Mastery",
-        description: "Fully upgrade a weapon.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Survivor",
-        description: "Reach level 99.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Follow The Trail",
-        description: "Find all of the journals from prior expeditions.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Connoisseur",
-        description: "Find all 33 music records.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Spring Meadows",
-        description: "Find your way through Spring Meadows.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Flying Waters",
-        description: "Find your way through Flying Waters.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Ancient Sanctuary",
-        description: "Find your way through Ancient Sanctuary.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Gestral Village",
-        description: "Find your way through the Gestral Village.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Esquie's Nest",
-        description: "Find your way through Esquie's Nest.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Legend",
-        description: "Unlock Esquie.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Stone Wave Cliffs",
-        description: "Find your way through Stone Wave Cliffs.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Forgotten Battlefield",
-        description: "Find your way through Forgotten Battlefield.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Expedition 33",
-        description: "Unlock all playable characters.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Monoco's Station",
-        description: "Find your way through Monoco's Station.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Perfection",
-        description: "With Verso, reach Rank S.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Old Lumière",
-        description: "Find your way through Old Lumière.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "First Axon",
-        description: "Defeat the first Axon.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Second Axon",
-        description: "Defeat the second Axon.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Monolith",
-        description: "Reach the Monolith.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Perfect Flow",
-        description: "With Lune, consume Stains 4 turns in a row.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Paintress",
-        description: "Defeat the Paintress.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Back to Lumière",
-        description: "Return to Lumière.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Synergy",
-        description: "With Maelle, use Percée on a Marked enemy while in Virtuose Stance.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "The End",
-        description: "Reach the end.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Maximisation",
-        description: "With Sciel, consume 20 Foretell on a single target during Twilight.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Plane, Train, and Submarine",
-        description: "Discover all of Esquie’s abilities.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Sciel",
-        description: "Reach relationship level 7 with Sciel.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Sprong",
-        description: "Beat Sprong.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Esquie",
-        description: "Reach relationship level 7 with Esquie.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Lune",
-        description: "Reach relationship level 7 with Lune.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Maelle",
-        description: "Reach relationship level 7 with Maelle.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Monoco",
-        description: "Reach relationship level 7 with Monoco.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Chroma Proficiency",
-        description: "Use a level 3 Gradient Attack.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Wheel Control",
-        description: "With Monoco, cast an Upgraded Skill 4 turns in a row.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "À On",
-        description: "Beat the Serpenphare.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Carreau Parfait",
-        description: "Beat the Chromatic Pétank.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Clea",
-        description: "Beat Clea.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Noir et Blanc",
-        description: "Solve the Painting Workshop’s mystery.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "“Endless”",
-        description: "Reach the top of the Endless Tower.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Peace At Last",
-        description: "Beat Simon.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Lost Gestrals",
-        description: "Find all of the Lost Gestrals.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Gestral Games",
-        description: "Win all of the Gestral games.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Feet Collection",
-        description: "Acquire all of Monoco’s skills.",
-        date: "",
-        video: ""
-      },
-      {
-        name: "Aiding the Enemy",
-        description: "Finish all of the Nevron quests.",
-        date: "",
-        video: ""
-      }
-    ];
+    const DATA_URL =
+      "../../../data/achievements.json";
 
-    /*
-      ===========================================
-      AUTOMATIC PROGRESS
-      ===========================================
-    */
-
-    const total = achievements.length;
-
-    const completed = achievements.filter(
-      item => Boolean(item.date)
-    ).length;
-
-    const percentage = total
-      ? Math.round((completed / total) * 100)
-      : 0;
-
-    document.getElementById(
-      "totalAchievements"
-    ).textContent = total;
-
-    document.getElementById(
-      "completedAchievements"
-    ).textContent = completed;
-
-    document.getElementById(
-      "completionPercentage"
-    ).textContent = percentage + "%";
-
-    document.getElementById(
-      "progressFill"
-    ).style.width = percentage + "%";
-
-    document.getElementById(
-      "progressLabel"
-    ).textContent = completed + " / " + total;
-
-    document.getElementById(
-      "progressTrack"
-    ).setAttribute("aria-valuenow", percentage);
-
-    /*
-      ===========================================
-      ACHIEVEMENT TABLE
-      ===========================================
-    */
+    let achievements = [];
 
     const table = document.getElementById(
       "achievementTable"
@@ -1147,10 +780,131 @@
       "emptyState"
     );
 
+    const dataMessage = document.getElementById(
+      "dataMessage"
+    );
+
+    const tableContainer = document.getElementById(
+      "tableContainer"
+    );
+
+    /*
+      ===========================================
+      LOAD ACHIEVEMENTS FROM JSON
+      ===========================================
+    */
+
+    async function loadAchievements() {
+
+      try {
+
+        const response = await fetch(
+          DATA_URL,
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            "Database request failed: " +
+            response.status
+          );
+        }
+
+        const database = await response.json();
+
+        const gameData = database[GAME_NAME];
+
+        if (
+          !gameData ||
+          !Array.isArray(gameData.achievements)
+        ) {
+          throw new Error(
+            "Achievement data not found for this game."
+          );
+        }
+
+        achievements = gameData.achievements;
+
+        updateProgress();
+        renderAchievements();
+
+        dataMessage.hidden = true;
+        tableContainer.hidden = false;
+
+      } catch (error) {
+
+        console.error(
+          "Could not load achievements:",
+          error
+        );
+
+        dataMessage.textContent =
+          "Unable to load achievements. " +
+          "Please refresh the page or check " +
+          "the shared achievements.json file.";
+
+        tableContainer.hidden = true;
+      }
+    }
+
+    /*
+      ===========================================
+      UPDATE PROGRESS AUTOMATICALLY
+      ===========================================
+    */
+
+    function updateProgress() {
+
+      const total = achievements.length;
+
+      const completed = achievements.filter(
+        item => Boolean(item.date)
+      ).length;
+
+      const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+      document.getElementById(
+        "totalAchievements"
+      ).textContent = total;
+
+      document.getElementById(
+        "completedAchievements"
+      ).textContent = completed;
+
+      document.getElementById(
+        "completionPercentage"
+      ).textContent = percentage + "%";
+
+      document.getElementById(
+        "progressFill"
+      ).style.width = percentage + "%";
+
+      document.getElementById(
+        "progressLabel"
+      ).textContent = completed + " / " + total;
+
+      document.getElementById(
+        "progressTrack"
+      ).setAttribute(
+        "aria-valuenow",
+        percentage
+      );
+    }
+
+    /*
+      ===========================================
+      YOUTUBE LINK VALIDATION
+      ===========================================
+    */
+
     function safeVideoUrl(raw) {
+
       if (!raw) return null;
 
       try {
+
         const url = new URL(raw);
         const host = url.hostname.toLowerCase();
 
@@ -1165,6 +919,7 @@
         ) {
           return url.href;
         }
+
       } catch (error) {
         return null;
       }
@@ -1172,14 +927,14 @@
       return null;
     }
 
-    function createCell(row, text) {
-      const cell = document.createElement("td");
-      cell.textContent = text;
-      row.appendChild(cell);
-      return cell;
-    }
+    /*
+      ===========================================
+      DATE FORMATTING
+      ===========================================
+    */
 
     function formatDate(date) {
+
       if (!date) return "—";
 
       const parts = date.split("-");
@@ -1195,6 +950,29 @@
       return date;
     }
 
+    /*
+      ===========================================
+      TABLE CELL HELPER
+      ===========================================
+    */
+
+    function createCell(row, text) {
+
+      const cell = document.createElement("td");
+
+      cell.textContent = text;
+
+      row.appendChild(cell);
+
+      return cell;
+    }
+
+    /*
+      ===========================================
+      RENDER ACHIEVEMENTS
+      ===========================================
+    */
+
     function renderAchievements() {
 
       const search = searchInput.value
@@ -1205,9 +983,13 @@
 
       const filtered = achievements.filter(item => {
 
+        const name = String(item.name || "");
+        const description =
+          String(item.description || "");
+
         const matchesSearch =
-          item.name.toLowerCase().includes(search) ||
-          item.description.toLowerCase().includes(search);
+          name.toLowerCase().includes(search) ||
+          description.toLowerCase().includes(search);
 
         const isCompleted = Boolean(item.date);
 
@@ -1246,7 +1028,8 @@
 
         const description = document.createElement("span");
         description.className = "achievement-description";
-        description.textContent = item.description;
+        description.textContent =
+          item.description || "";
 
         nameCell.append(title, description);
         row.appendChild(nameCell);
@@ -1254,13 +1037,13 @@
         /* STATUS */
 
         const statusCell = document.createElement("td");
-
         const status = document.createElement("span");
 
         const isCompleted = Boolean(item.date);
 
         status.className =
-          "status" + (isCompleted ? " completed" : "");
+          "status" +
+          (isCompleted ? " completed" : "");
 
         status.textContent =
           isCompleted ? "Completed" : "Not Completed";
@@ -1268,9 +1051,12 @@
         statusCell.appendChild(status);
         row.appendChild(statusCell);
 
-        /* DATE */
+        /* DATE COMPLETED */
 
-        createCell(row, formatDate(item.date));
+        createCell(
+          row,
+          formatDate(item.date)
+        );
 
         /* YOUTUBE VIDEO */
 
@@ -1278,6 +1064,7 @@
         const videoUrl = safeVideoUrl(item.video);
 
         if (videoUrl) {
+
           const link = document.createElement("a");
 
           link.className = "video-link";
@@ -1287,8 +1074,11 @@
           link.textContent = "Watch Video";
 
           videoCell.appendChild(link);
+
         } else {
+
           videoCell.textContent = "—";
+
         }
 
         row.appendChild(videoCell);
@@ -1297,6 +1087,12 @@
 
       emptyState.hidden = filtered.length !== 0;
     }
+
+    /*
+      ===========================================
+      SEARCH AND FILTER EVENTS
+      ===========================================
+    */
 
     searchInput.addEventListener(
       "input",
@@ -1308,7 +1104,13 @@
       renderAchievements
     );
 
-    renderAchievements();
+    /*
+      ===========================================
+      INITIAL PAGE LOAD
+      ===========================================
+    */
+
+    loadAchievements();
 
   </script>
 
