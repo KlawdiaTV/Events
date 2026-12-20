@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0c14">
-  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, celebrations, charity streams and special events with KlawdiaTV.">
+  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, The Parlor Council, celebrations, charity streams and special events with KlawdiaTV.">
 
   <title>Events | The Parlor</title>
 
@@ -34,7 +34,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 110px;
     }
 
     body {
@@ -191,7 +191,10 @@
       font-size: .87rem;
       font-weight: 700;
       text-decoration: none;
-      transition: transform .2s, background .2s, border-color .2s;
+      transition:
+        transform .2s,
+        background .2s,
+        border-color .2s;
     }
 
     .button:hover {
@@ -364,28 +367,32 @@
       text-transform: uppercase;
     }
 
-    .detail-grid {
+    /* =========================
+       COUNCIL VOTING PREVIEW
+    ========================= */
+
+    .council-features {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 15px;
-      margin-top: 28px;
+      margin-top: 30px;
       text-align: left;
     }
 
-    .detail-card {
+    .council-feature {
       padding: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
     }
 
-    .detail-card h3 {
+    .council-feature h3 {
       font-size: .95rem;
       margin: 0 0 10px;
       color: var(--purple-light);
     }
 
-    .detail-card p {
+    .council-feature p {
       font-size: .86rem;
       color: var(--muted);
       margin: 0;
@@ -447,11 +454,8 @@
     ========================= */
 
     @media (max-width: 900px) {
-      .event-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .detail-grid {
+      .event-grid,
+      .council-features {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -487,7 +491,7 @@
       }
 
       .event-grid,
-      .detail-grid {
+      .council-features {
         grid-template-columns: 1fr;
       }
 
@@ -514,7 +518,6 @@
         transition: none;
       }
     }
-
   </style>
 </head>
 
@@ -536,6 +539,7 @@
         <a href="#events" class="active">Events</a>
         <a href="#backlog">Backlog Adventures</a>
         <a href="#community-gaming">Community Gaming</a>
+        <a href="#council">The Council</a>
         <a href="#wall-of-fame">Wall of Fame</a>
         <a href="https://klawdiatv.github.io/The-Parlor/">
           Main Website
@@ -627,7 +631,7 @@
               and a very questionable sense
               of how long games actually take.
             </p>
-            <span class="event-link">Explore Adventure →</span>
+            <span class="event-link">Explore Adventure &rarr;</span>
           </a>
 
           <!-- COMMUNITY GAMING -->
@@ -641,13 +645,27 @@
               Multiplayer games and adventures
               with The Parlor community.
             </p>
-            <span class="event-link">Join the Fun →</span>
+            <span class="event-link">Join the Fun &rarr;</span>
+          </a>
+
+          <!-- THE PARLOR COUNCIL -->
+
+          <a class="event-card" href="#council">
+            <div class="event-number">03 / COMMUNITY DECISIONS</div>
+            <h3>The Parlor Council</h3>
+            <p>
+              The community gets a say,
+              and I get to live with the consequences.
+              Vote on future challenges,
+              events and other questionable ideas.
+            </p>
+            <span class="event-link">Enter the Council &rarr;</span>
           </a>
 
           <!-- BIRTHDAY STREAMS -->
 
           <a class="event-card" href="#birthdays">
-            <div class="event-number">03 / CELEBRATIONS</div>
+            <div class="event-number">04 / CELEBRATIONS</div>
             <h3>Birthday Streams</h3>
             <p>
               Birthdays, celebrations,
@@ -655,13 +673,13 @@
               and occasionally some
               very questionable decisions.
             </p>
-            <span class="event-link">View Celebrations →</span>
+            <span class="event-link">View Celebrations &rarr;</span>
           </a>
 
           <!-- SONG COMPETITION -->
 
           <a class="event-card" href="#wall-of-fame">
-            <div class="event-number">04 / MUSIC</div>
+            <div class="event-number">05 / MUSIC</div>
             <h3>Song Competition Wall of Fame</h3>
             <p>
               The champions, the winning songs,
@@ -669,13 +687,13 @@
               that earned their place
               in The Parlor's history.
             </p>
-            <span class="event-link">Meet the Champions →</span>
+            <span class="event-link">Meet the Champions &rarr;</span>
           </a>
 
           <!-- CHARITY -->
 
           <a class="event-card" href="#charity">
-            <div class="event-number">05 / GIVING BACK</div>
+            <div class="event-number">06 / GIVING BACK</div>
             <h3>Charity</h3>
             <p>
               Because this community
@@ -683,13 +701,13 @@
               laugh at my gaming skills.
               Let's make a difference together.
             </p>
-            <span class="event-link">Explore Charity →</span>
+            <span class="event-link">Explore Charity &rarr;</span>
           </a>
 
           <!-- SPECIAL EVENTS -->
 
           <a class="event-card" href="#special-events">
-            <div class="event-number">06 / SPECIAL OCCASIONS</div>
+            <div class="event-number">07 / SPECIAL OCCASIONS</div>
             <h3>Special Events</h3>
             <p>
               Themed streams, unusual challenges,
@@ -697,7 +715,7 @@
               and whatever other ideas
               we somehow come up with.
             </p>
-            <span class="event-link">See Special Events →</span>
+            <span class="event-link">See Special Events &rarr;</span>
           </a>
 
         </div>
@@ -797,6 +815,88 @@
     </section>
 
     <!-- =========================
+         THE PARLOR COUNCIL
+    ========================= -->
+
+    <section class="content event-section" id="council">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">04 / THE COMMUNITY HAS SPOKEN</div>
+
+          <h2>
+            The Parlor <span class="heading-purple">Council</span>
+          </h2>
+
+          <p>
+            Where the community gets a say,
+            and I get to live with the consequences.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Coming in 2027 · The Council Is Forming</span>
+
+          <h3>Your Vote. My Problem.</h3>
+
+          <p>
+            Welcome to The Parlor Council!
+            A place where the community helps shape
+            what happens next. From gaming challenges
+            and special events to decisions I'll
+            probably regret, you'll have a chance
+            to vote and make your voice heard.
+          </p>
+
+          <p>
+            Because apparently, giving chat
+            more power sounded like a good idea.
+          </p>
+
+          <a class="button button-outline"
+             href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+        <!-- FUTURE VOTING SYSTEM PREVIEW -->
+
+        <div class="council-features">
+
+          <div class="council-feature">
+            <h3>Active Polls</h3>
+            <p>
+              Vote on upcoming gaming challenges,
+              special events and community decisions.
+            </p>
+          </div>
+
+          <div class="council-feature">
+            <h3>Voting Results</h3>
+            <p>
+              Discover which options won,
+              how the community voted,
+              and what happens next.
+            </p>
+          </div>
+
+          <div class="council-feature">
+            <h3>Decision Archive</h3>
+            <p>
+              A record of past Council decisions,
+              including the ideas that
+              probably should never have won.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
          BIRTHDAY STREAMS
     ========================= -->
 
@@ -804,7 +904,7 @@
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">04 / TIME TO CELEBRATE</div>
+          <div class="eyebrow">05 / TIME TO CELEBRATE</div>
 
           <h2>
             Birthday <span class="heading-purple">Streams</span>
@@ -846,7 +946,7 @@
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">05 / THE CHAMPIONS</div>
+          <div class="eyebrow">06 / THE CHAMPIONS</div>
 
           <h2>
             Song Competition<br>
@@ -891,7 +991,7 @@
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">06 / GIVING BACK</div>
+          <div class="eyebrow">07 / GIVING BACK</div>
 
           <h2>
             Charity <span class="heading-purple">Events</span>
@@ -934,7 +1034,7 @@
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">07 / THE UNEXPECTED</div>
+          <div class="eyebrow">08 / THE UNEXPECTED</div>
 
           <h2>
             Special <span class="heading-purple">Events</span>
@@ -1022,7 +1122,7 @@
     <div class="container">
 
       <p>
-        © <span id="year">2027</span> The Parlor · KlawdiaTV
+        &copy; <span id="year">2027</span> The Parlor · KlawdiaTV
       </p>
 
       <p>
