@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0c14">
+  <meta name="description" content="KlawdiaTV's 2027 Backlog Adventures — games, achievements, progress and an ambitious gaming journey.">
+  <title>Backlog Adventures | The Parlor</title>
+
+  <!-- SAME FONTS AS THE PARLOR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0c14;
+      --surface: #151625;
+      --surface-2: #1a2340;
+      --purple: #a755f7;
+      --purple-light: #c48cff;
+      --text: #f8f4ef;
+      --muted: #b8b4c5;
+      --border: rgba(248,244,239,.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--purple-light);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .purple { color: var(--purple-light); }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12,12,20,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .brand span { color: #cc9fff; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--purple-light); }
+
+    /* HERO */
+
+    .hero {
+      padding: 105px 0 90px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 10%,
+          rgba(127,9,194,.3), transparent 60%),
+        radial-gradient(ellipse at 100% 100%,
+          rgba(20,87,141,.22), transparent 55%);
+    }
+
+    .eyebrow {
+      color: #d3a7ff;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.15;
+      margin: 22px 0;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      line-height: 1.35;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(196,140,255,.55);
+      color: var(--text);
+      text-decoration: none;
+      font-size: .87rem;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: white;
+    }
+
+    .button-primary:hover { background: #7f09c2; }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-alt {
+      background: rgba(255,255,255,.015);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.25;
+      margin: 12px 0 18px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* ABOUT THE ADVENTURE */
+
+    .intro-panel {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 38px;
+      background: linear-gradient(135deg,
+        rgba(127,9,194,.12),
+        rgba(26,35,64,.25));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .intro-panel p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .intro-panel p:last-child { margin-bottom: 0; }
+
+    /* PROGRESS STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 38px 0 25px;
+    }
+
+    .stat {
+      padding: 26px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      color: var(--purple-light);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 5px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #292438;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(
+        90deg, #7f09c2, #c48cff
+      );
+      border-radius: 50px;
+      transition: width .3s;
+    }
+
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 10px;
+    }
+
+    /* LIBRARY CONTROLS */
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .controls input,
+    .controls select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font: inherit;
+      font-size: .9rem;
+    }
+
+    .controls input {
+      flex: 1 1 230px;
+      min-width: 0;
+    }
+
+    .controls select {
+      flex: 0 1 190px;
+      width: 100%;
+    }
+
+    .controls input::placeholder {
+      color: var(--muted);
+    }
+
+    /* GAME CARDS */
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      background:
+        linear-gradient(145deg,
+          rgba(167,85,247,.08), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      min-height: 205px;
+    }
+
+    .game-card h3 {
+      font-size: 1.05rem;
+      line-height: 1.45;
+      margin: 15px 0 10px;
+    }
+
+    .game-meta {
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 18px;
+    }
+
+    .game-number {
+      color: var(--purple-light);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+
+    .game-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .game-status {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(167,85,247,.1);
+      border: 1px solid rgba(196,140,255,.3);
+      border-radius: 999px;
+      color: #d3a7ff;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .game-status.playing {
+      background: rgba(64,156,255,.12);
+      color: #93c9ff;
+      border-color: rgba(64,156,255,.35);
+    }
+
+    .game-status.completed {
+      background: rgba(69,185,126,.12);
+      color: #8fe4ae;
+      border-color: rgba(69,185,126,.35);
+    }
+
+    .game-status.perfected {
+      background: rgba(235,185,78,.12);
+      color: #f0d48b;
+      border-color: rgba(235,185,78,.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px;
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+    }
+
+    /* FINAL INVITATION */
+
+    .closing {
+      text-align: center;
+      padding: 90px 0;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(127,9,194,.2),
+        transparent 65%
+      );
+    }
+
+    .closing h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.3;
+    }
+
+    .closing p {
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: .85rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--purple-light);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .game-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 10px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 10px 15px;
+      }
+
+      .nav-links a { font-size: .8rem; }
+      .hero { padding: 75px 0; }
+      .section { padding: 60px 0; }
+      .game-grid { grid-template-columns: 1fr; }
+      .intro-panel { padding: 26px 20px; }
+      .controls select { flex: 1 1 150px; }
+      .stat-value { font-size: 1.65rem; }
+      .container { width: min(100% - 28px, 1120px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button, .progress-fill { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+
+      <a class="brand"
+         href="https://klawdiatv.github.io/The-Parlor/">
+        THE <span>PARLOR</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../">All Events</a>
+        <a href="#about">The Adventure</a>
+        <a href="#progress">Progress</a>
+        <a href="#games">Game Library</a>
+        <a href="https://klawdiatv.github.io/The-Parlor/">
+          Main Website
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="eyebrow">
+          THE PARLOR · 2027 GAMING JOURNEY
+        </div>
+
+        <h1>
+          THE BACKLOG<br>
+          <span class="purple">ADVENTURE</span>
+        </h1>
+
+        <p class="subtitle">
+          Hundreds of adventures waiting.
+          One overly ambitious gamer.
+          An unreasonable amount of coffee.
+        </p>
+
+        <div class="button-row">
+          <a class="button button-primary" href="#games">
+            Explore the Games
+          </a>
+          <a class="button" href="#progress">
+            Track the Adventure
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">01 / THE JOURNEY</div>
+
+          <h2>
+            One Library.
+            <span class="purple">Endless Adventures.</span>
+          </h2>
+
+          <p>
+            Because apparently owning games
+            and actually playing them are two different hobbies.
+          </p>
+        </div>
+
+        <div class="intro-panel">
+
+          <p>
+            Welcome to my 2027 Backlog Adventure!
+            I've collected more games than I can reasonably
+            finish, so I've decided to start working
+            through the ones patiently waiting
+            in my library.
+          </p>
+
+          <p>
+            From story-driven adventures and survival
+            horror to Soulslikes and exploration games,
+            I'll be discovering new worlds, chasing
+            achievements and occasionally questioning
+            my own decisions.
+          </p>
+
+          <p>
+            <strong>No deadlines. No speedrunning.
+            No unnecessary pressure.</strong>
+            Just enjoying the games, one adventure
+            at a time, with The Parlor along for the ride.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+
+    <section class="section section-alt" id="progress">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">02 / ADVENTURE LOG</div>
+
+          <h2>
+            The <span class="purple">Progress Tracker</span>
+          </h2>
+
+          <p>
+            How far have we made it?
+            Probably not as far as my ambition suggested.
+          </p>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat">
+            <span class="stat-value" id="totalGames">0</span>
+            <span class="stat-label">Games on the List</span>
+          </div>
+
+          <div class="stat">
+            <span class="stat-value" id="playingGames">0</span>
+            <span class="stat-label">Currently Playing</span>
+          </div>
+
+          <div class="stat">
+            <span class="stat-value" id="completedGames">0</span>
+            <span class="stat-label">Story Completed</span>
+          </div>
+
+          <div class="stat">
+            <span class="stat-value" id="perfectedGames">0</span>
+            <span class="stat-label">100% Completed</span>
+          </div>
+
+        </div>
+
+        <div class="progress-track"
+             role="progressbar"
+             aria-label="Backlog games finished"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0"
+             id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="progress-caption">
+          <span>Games finished</span>
+          <span id="progressText">0% complete</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GAME LIBRARY -->
+
+    <section class="section" id="games">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">03 / THE GAME COLLECTION</div>
+
+          <h2>
+            Games on <span class="purple">The List</span>
+          </h2>
+
+          <p>
+            Some beautiful worlds to explore.
+            Some questionable places to survive.
+            And some bosses I'm definitely not ready for.
+          </p>
+
+        </div>
+
+        <div class="controls">
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search for a game..."
+            aria-label="Search games">
+
+          <select id="genreFilter" aria-label="Filter by genre">
+            <option value="all">All Genres</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Horror">Survival Horror</option>
+            <option value="Action">Action</option>
+            <option value="Survival">Survival & Exploration</option>
+            <option value="Soulslike">Soulslike</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="Playing">Currently Playing</option>
+            <option value="Completed">Story Completed</option>
+            <option value="100% Completed">100% Completed</option>
+          </select>
+
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          No games found. Try another search or filter.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+
+    <section class="closing">
+      <div class="container">
+
+        <div class="eyebrow">
+          FOLLOW THE ADVENTURE
+        </div>
+
+        <h2>
+          ONE GAME AT A TIME.<br>
+          <span class="purple">ONE COFFEE AT A TIME.</span>
+        </h2>
+
+        <p>
+          Come watch the victories, the failures,
+          and the occasional accidental genius.
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="https://www.twitch.tv/klawdiatv"
+             target="_blank"
+             rel="noopener noreferrer">
+            Watch on Twitch
+          </a>
+
+          <a class="button"
+             href="https://discord.gg/GVma5WS5bu"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join The Parlor
+          </a>
+
+          <a class="button" href="../">
+            Explore Other Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <p>
+        &copy; <span id="year"></span>
+        The Parlor · KlawdiaTV
+      </p>
+
+      <p>
+        Made with coffee, questionable decisions,
+        and a little bit of chaos.
+      </p>
+
+      <p>
+        <a href="../">Back to All Events</a>
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- GAME DATA AND INTERACTIVITY -->
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    /*
+      GAME STATUS OPTIONS:
+      "Not Started"
+      "Playing"
+      "Completed"
+      "100% Completed"
+
+      Change statuses here when you make progress.
+
+      "Completed" means the main game/story is finished.
+      "100% Completed" means all your completion goals
+      for that game have been achieved.
+
+      New games can be added to this array later.
+    */
+
+    const games = [
+      {
+        title: "Ori and the Blind Forest",
+        genre: "Adventure",
+        status: "Not Started"
+      },
+      {
+        title: "Ori and the Will of the Wisps",
+        genre: "Adventure",
+        status: "Not Started"
+      },
+      {
+        title: "Maid of Sker",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Metro 2033 Redux",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Metro: Last Light",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Metro Exodus",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "A Plague Tale: Innocence",
+        genre: "Adventure",
+        status: "Not Started"
+      },
+      {
+        title: "A Plague Tale: Requiem",
+        genre: "Adventure",
+        status: "Not Started"
+      },
+      {
+        title: "Resident Evil 4",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Resident Evil Village",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Resident Evil Requiem",
+        genre: "Horror",
+        status: "Not Started"
+      },
+      {
+        title: "Subnautica",
+        genre: "Survival",
+        status: "Not Started"
+      },
+      {
+        title: "Subnautica: Below Zero",
+        genre: "Survival",
+        status: "Not Started"
+      },
+      {
+        title: "Subnautica 2",
+        genre: "Survival",
+        status: "Not Started"
+      },
+      {
+        title: "Sekiro: Shadows Die Twice",
+        genre: "Soulslike",
+        status: "Not Started"
+      }
+    ];
+
+    const gameGrid = document.getElementById("gameGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const genreFilter = document.getElementById("genreFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    function statusClass(status) {
+      if (status === "Playing") return "playing";
+      if (status === "Completed") return "completed";
+      if (status === "100% Completed") return "perfected";
+      return "";
+    }
+
+    function renderGames() {
+      const search = searchInput.value.trim().toLowerCase();
+      const genre = genreFilter.value;
+      const status = statusFilter.value;
+
+      const filtered = games.filter(game => {
+        const matchesSearch =
+          game.title.toLowerCase().includes(search);
+
+        const matchesGenre =
+          genre === "all" || game.genre === genre;
+
+        const matchesStatus =
+          status === "all" || game.status === status;
+
+        return matchesSearch && matchesGenre && matchesStatus;
+      });
+
+      gameGrid.replaceChildren();
+
+      filtered.forEach(game => {
+        const number = games.indexOf(game) + 1;
+
+        const card = document.createElement("article");
+        card.className = "game-card";
+
+        const numberEl = document.createElement("div");
+        numberEl.className = "game-number";
+        numberEl.textContent =
+          "GAME " + String(number).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = game.title;
+
+        const meta = document.createElement("div");
+        meta.className = "game-meta";
+        meta.textContent = game.genre;
+
+        const bottom = document.createElement("div");
+        bottom.className = "game-bottom";
+
+        const badge = document.createElement("span");
+        badge.className =
+          "game-status " + statusClass(game.status);
+        badge.textContent = game.status;
+
+        bottom.appendChild(badge);
+        card.append(numberEl, title, meta, bottom);
+        gameGrid.appendChild(card);
+      });
+
+      emptyState.hidden = filtered.length !== 0;
+    }
+
+    function updateProgress() {
+      const total = games.length;
+
+      const playing = games.filter(
+        game => game.status === "Playing"
+      ).length;
+
+      const completed = games.filter(
+        game =>
+          game.status === "Completed" ||
+          game.status === "100% Completed"
+      ).length;
+
+      const perfected = games.filter(
+        game => game.status === "100% Completed"
+      ).length;
+
+      const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+      document.getElementById("totalGames").textContent =
+        total;
+
+      document.getElementById("playingGames").textContent =
+        playing;
+
+      document.getElementById("completedGames").textContent =
+        completed;
+
+      document.getElementById("perfectedGames").textContent =
+        perfected;
+
+      document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+      document.getElementById("progressText").textContent =
+        percentage + "% complete";
+
+      document.getElementById("progressTrack")
+        .setAttribute("aria-valuenow", percentage);
+    }
+
+    searchInput.addEventListener("input", renderGames);
+    genreFilter.addEventListener("change", renderGames);
+    statusFilter.addEventListener("change", renderGames);
+
+    updateProgress();
+    renderGames();
+  </script>
+
+</body>
+</html>
