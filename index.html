@@ -1,10 +1,1048 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>The Parlor | Events</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0c14">
+  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, celebrations, charity streams and special events with KlawdiaTV.">
+
+  <title>Events | The Parlor</title>
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0c14;
+      --surface: #151625;
+      --surface-2: #1a2340;
+      --purple: #a755f7;
+      --purple-deep: #7f09c2;
+      --purple-light: #c48cff;
+      --text: #f8f4ef;
+      --muted: #b8b4c5;
+      --border: rgba(248,244,239,.14);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .heading-purple {
+      color: var(--purple-light);
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12,12,20,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: #cc9fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--purple-light);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0 105px;
+      text-align: center;
+      background:
+        radial-gradient(
+          ellipse at 50% 15%,
+          rgba(127,9,194,.29),
+          transparent 57%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          rgba(20,87,141,.22),
+          transparent 52%
+        );
+    }
+
+    .eyebrow {
+      color: #d3a7ff;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.12;
+      letter-spacing: .025em;
+      margin: 24px 0;
+    }
+
+    .hero h1 span {
+      color: var(--purple-light);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      line-height: 1.35;
+    }
+
+    .button-row {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: .87rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .button-primary:hover {
+      background: var(--purple-deep);
+    }
+
+    .button-outline {
+      border-color: rgba(196,140,255,.55);
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+    }
+
+    .button-outline:hover {
+      border-color: var(--purple-light);
+      background: rgba(167,85,247,.12);
+    }
+
+    /* =========================
+       SECTION HEADINGS
+    ========================= */
+
+    section.content {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading h2 {
+      margin: 12px 0 18px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.25;
+    }
+
+    .section-heading > p {
+      margin: 0;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      line-height: 1.4;
+    }
+
+    /* =========================
+       EVENT CARDS
+    ========================= */
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 275px;
+      padding: 32px 28px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(167,85,247,.09),
+          transparent 65%
+        ),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(196,140,255,.6);
+      box-shadow: 0 16px 35px rgba(0,0,0,.2);
+    }
+
+    .event-number {
+      color: var(--purple-light);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      margin-bottom: 26px;
+    }
+
+    .event-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin: 0 0 14px;
+    }
+
+    .event-card p {
+      color: var(--muted);
+      font-size: .93rem;
+      margin: 0 0 22px;
+      flex: 1;
+    }
+
+    .event-link {
+      color: var(--purple-light);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    /* =========================
+       INDIVIDUAL EVENTS
+    ========================= */
+
+    .event-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .event-section:nth-of-type(even) {
+      background: rgba(255,255,255,.015);
+    }
+
+    .event-panel {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 38px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(127,9,194,.1),
+          rgba(26,35,64,.25)
+        );
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .event-panel h3 {
+      margin: 0 0 15px;
+      font-size: 1.4rem;
+    }
+
+    .event-panel p {
+      color: var(--muted);
+      margin: 0 auto 24px;
+      max-width: 660px;
+      font-size: .96rem;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 7px 15px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(196,140,255,.35);
+      border-radius: 999px;
+      background: rgba(167,85,247,.1);
+      color: #d3a7ff;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 28px;
+      text-align: left;
+    }
+
+    .detail-card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .detail-card h3 {
+      font-size: .95rem;
+      margin: 0 0 10px;
+      color: var(--purple-light);
+    }
+
+    .detail-card p {
+      font-size: .86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* =========================
+       COMMUNITY CTA
+    ========================= */
+
+    .community-cta {
+      text-align: center;
+      padding: 95px 0;
+      background:
+        radial-gradient(
+          ellipse at center,
+          rgba(127,9,194,.2),
+          transparent 65%
+        );
+      border-top: 1px solid var(--border);
+    }
+
+    .community-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 12px 0 20px;
+    }
+
+    .community-cta p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-style: italic;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    footer a {
+      color: var(--purple-light);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 900px) {
+      .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px 18px;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      section.content {
+        padding: 65px 0;
+      }
+
+      .event-panel {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .event-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-card {
+        min-height: auto;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .event-card,
+      .button {
+        transition: none;
+      }
+    }
+
+  </style>
 </head>
+
 <body>
-  <h1>The Parlor Events 2027</h1>
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+
+      <a class="brand"
+         href="https://klawdiatv.github.io/The-Parlor/">
+        THE <span>PARLOR</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#events" class="active">Events</a>
+        <a href="#backlog">Backlog Adventures</a>
+        <a href="#community-gaming">Community Gaming</a>
+        <a href="#wall-of-fame">Wall of Fame</a>
+        <a href="https://klawdiatv.github.io/The-Parlor/">
+          Main Website
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero" id="home">
+      <div class="container">
+
+        <div class="eyebrow">
+          THE PARLOR · COMMUNITY & EVENTS
+        </div>
+
+        <h1>
+          THE PARLOR<br>
+          <span>EVENTS 2027</span>
+        </h1>
+
+        <p>
+          More than just streams.
+          Gaming adventures, community competitions,
+          celebrations, and memorable moments.
+          All with a little bit of chaos.
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="#events">
+            Explore Events
+          </a>
+
+          <a class="button button-outline"
+             href="https://www.twitch.tv/klawdiatv"
+             target="_blank"
+             rel="noopener noreferrer">
+            Watch Me Live
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         EVENT DIRECTORY
+    ========================= -->
+
+    <section class="content" id="events">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            01 / WHAT'S HAPPENING
+          </div>
+
+          <h2>
+            Explore <span class="heading-purple">Our Events</span>
+          </h2>
+
+          <p>
+            There's always something happening around here.
+            Find your next adventure, join a competition,
+            or discover what we've been up to.
+          </p>
+
+        </div>
+
+        <div class="event-grid">
+
+          <!-- BACKLOG ADVENTURES -->
+
+          <a class="event-card" href="#backlog">
+            <div class="event-number">01 / GAMING</div>
+            <h3>Backlog Adventures</h3>
+            <p>
+              One enormous gaming library,
+              an ambitious completionist,
+              and a very questionable sense
+              of how long games actually take.
+            </p>
+            <span class="event-link">Explore Adventure →</span>
+          </a>
+
+          <!-- COMMUNITY GAMING -->
+
+          <a class="event-card" href="#community-gaming">
+            <div class="event-number">02 / COMMUNITY</div>
+            <h3>Community Gaming</h3>
+            <p>
+              Sometimes we stop watching
+              the chaos and become part of it.
+              Multiplayer games and adventures
+              with The Parlor community.
+            </p>
+            <span class="event-link">Join the Fun →</span>
+          </a>
+
+          <!-- BIRTHDAY STREAMS -->
+
+          <a class="event-card" href="#birthdays">
+            <div class="event-number">03 / CELEBRATIONS</div>
+            <h3>Birthday Streams</h3>
+            <p>
+              Birthdays, celebrations,
+              unexpected challenges,
+              and occasionally some
+              very questionable decisions.
+            </p>
+            <span class="event-link">View Celebrations →</span>
+          </a>
+
+          <!-- SONG COMPETITION -->
+
+          <a class="event-card" href="#wall-of-fame">
+            <div class="event-number">04 / MUSIC</div>
+            <h3>Song Competition Wall of Fame</h3>
+            <p>
+              The champions, the winning songs,
+              and the musical battles
+              that earned their place
+              in The Parlor's history.
+            </p>
+            <span class="event-link">Meet the Champions →</span>
+          </a>
+
+          <!-- CHARITY -->
+
+          <a class="event-card" href="#charity">
+            <div class="event-number">05 / GIVING BACK</div>
+            <h3>Charity</h3>
+            <p>
+              Because this community
+              can do more than just
+              laugh at my gaming skills.
+              Let's make a difference together.
+            </p>
+            <span class="event-link">Explore Charity →</span>
+          </a>
+
+          <!-- SPECIAL EVENTS -->
+
+          <a class="event-card" href="#special-events">
+            <div class="event-number">06 / SPECIAL OCCASIONS</div>
+            <h3>Special Events</h3>
+            <p>
+              Themed streams, unusual challenges,
+              community milestones,
+              and whatever other ideas
+              we somehow come up with.
+            </p>
+            <span class="event-link">See Special Events →</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         BACKLOG ADVENTURES
+    ========================= -->
+
+    <section class="content event-section" id="backlog">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">02 / THE BIG ADVENTURE</div>
+
+          <h2>
+            Backlog <span class="heading-purple">Adventures</span>
+          </h2>
+
+          <p>
+            Too many games. Not enough hours.
+            Absolutely no intention of stopping.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">2027 · The Backlog Adventure</span>
+
+          <h3>One Game at a Time</h3>
+
+          <p>
+            In 2027, I'm taking on the games
+            that have been patiently waiting
+            in my library. Story-driven adventures,
+            survival horror, Soulslikes and more.
+            No deadlines and no rushing.
+            Just me, my coffee, and a growing
+            collection of achievements.
+          </p>
+
+          <a class="button button-outline" href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         COMMUNITY GAMING
+    ========================= -->
+
+    <section class="content event-section" id="community-gaming">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">03 / PLAY TOGETHER</div>
+
+          <h2>
+            Community <span class="heading-purple">Gaming</span>
+          </h2>
+
+          <p>
+            Gaming is fun. Gaming with this community?
+            That's a completely different kind of chaos.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Community Events</span>
+
+          <h3>Let's Play Together</h3>
+
+          <p>
+            Community gaming sessions where we
+            jump into multiplayer games together.
+            Whether we're cooperating, competing,
+            or accidentally sabotaging each other,
+            the goal is simple: have fun.
+          </p>
+
+          <a class="button button-primary"
+             href="https://discord.gg/GVma5WS5bu"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join Our Discord
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         BIRTHDAY STREAMS
+    ========================= -->
+
+    <section class="content event-section" id="birthdays">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">04 / TIME TO CELEBRATE</div>
+
+          <h2>
+            Birthday <span class="heading-purple">Streams</span>
+          </h2>
+
+          <p>
+            Another year older.
+            Still making the same questionable gaming decisions.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Annual Celebrations</span>
+
+          <h3>October 14</h3>
+
+          <p>
+            Every October, we have another excuse
+            to celebrate with special activities,
+            challenges, surprises and the people
+            who make The Parlor what it is.
+          </p>
+
+          <a class="button button-outline" href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         SONG COMPETITION
+    ========================= -->
+
+    <section class="content event-section" id="wall-of-fame">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">05 / THE CHAMPIONS</div>
+
+          <h2>
+            Song Competition<br>
+            <span class="heading-purple">Wall of Fame</span>
+          </h2>
+
+          <p>
+            Good music. Terrible arguments.
+            One winner. Eternal bragging rights.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Monthly Competition</span>
+
+          <h3>Legends of The Parlor</h3>
+
+          <p>
+            Every month, our community competes
+            with songs that fit a chosen theme.
+            We listen, vote, debate, and eventually
+            crown a winner.
+            This is where our champions
+            and their winning songs will be remembered.
+          </p>
+
+          <a class="button button-outline" href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         CHARITY
+    ========================= -->
+
+    <section class="content event-section" id="charity">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">06 / GIVING BACK</div>
+
+          <h2>
+            Charity <span class="heading-purple">Events</span>
+          </h2>
+
+          <p>
+            A little kindness can go a long way.
+            Especially when we do it together.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Future Initiatives</span>
+
+          <h3>Doing Something Good Together</h3>
+
+          <p>
+            From fundraising streams to community
+            initiatives, this space will highlight
+            the causes we choose to support,
+            the events we organize,
+            and the difference we make together.
+          </p>
+
+          <a class="button button-outline" href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         SPECIAL EVENTS
+    ========================= -->
+
+    <section class="content event-section" id="special-events">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">07 / THE UNEXPECTED</div>
+
+          <h2>
+            Special <span class="heading-purple">Events</span>
+          </h2>
+
+          <p>
+            Some ideas are carefully planned.
+            Others should probably have stayed ideas.
+          </p>
+        </div>
+
+        <div class="event-panel">
+
+          <span class="status">Occasional Events</span>
+
+          <h3>Expect the Unexpected</h3>
+
+          <p>
+            Community challenges, themed streams,
+            gaming experiments, seasonal celebrations
+            and other special occasions.
+            If it's unusual, exciting or slightly ridiculous,
+            it probably belongs here.
+          </p>
+
+          <a class="button button-outline" href="#events">
+            Back to Events
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         COMMUNITY INVITATION
+    ========================= -->
+
+    <section class="community-cta">
+      <div class="container">
+
+        <div class="eyebrow">
+          THE PARLOR COMMUNITY
+        </div>
+
+        <h2>
+          COME FOR THE GAMES.<br>
+          <span class="heading-purple">STAY FOR THE CHAOS.</span>
+        </h2>
+
+        <p>
+          The best moments aren't always planned.
+          Sometimes they just happen when
+          the right people show up.
+        </p>
+
+        <div class="button-row">
+
+          <a class="button button-primary"
+             href="https://discord.gg/GVma5WS5bu"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join the Community
+          </a>
+
+          <a class="button button-outline"
+             href="https://www.twitch.tv/klawdiatv"
+             target="_blank"
+             rel="noopener noreferrer">
+            Find Me on Twitch
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+    <div class="container">
+
+      <p>
+        © <span id="year">2027</span> The Parlor · KlawdiaTV
+      </p>
+
+      <p>
+        Made with coffee, questionable decisions,
+        and a little bit of chaos.
+      </p>
+
+      <p>
+        <a href="https://klawdiatv.github.io/The-Parlor/">
+          Return to The Parlor
+        </a>
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
