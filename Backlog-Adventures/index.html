@@ -44,6 +44,7 @@
 
     h1, h2, h3, .brand {
       font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
     }
 
     a {
@@ -51,7 +52,6 @@
     }
 
     a:focus-visible,
-    button:focus-visible,
     input:focus-visible,
     select:focus-visible {
       outline: 2px solid var(--purple-light);
@@ -946,24 +946,19 @@
       Change status here whenever you want
       to update a game's progress.
 
-      The Achievements button is automatically
-      generated for every game.
+      The first game's Achievements button now
+      opens its dedicated achievement page.
 
       ===========================================
     */
 
     const games = [
 
-      // NEW GAME 01
-
       {
         title: "Clair Obscur: Expedition 33",
         genre: "Adventure",
         status: "Not Started"
       },
-
-      // EXISTING GAMES
-
       {
         title: "Ori and the Blind Forest",
         genre: "Adventure",
@@ -1039,13 +1034,12 @@
         genre: "Soulslike",
         status: "Not Started"
       }
+
     ];
 
-    /*
-      ===========================================
-      ELEMENT REFERENCES
-      ===========================================
-    */
+    /* =========================
+       ELEMENT REFERENCES
+    ========================= */
 
     const gameGrid =
       document.getElementById("gameGrid");
@@ -1062,13 +1056,12 @@
     const statusFilter =
       document.getElementById("statusFilter");
 
-    /*
-      ===========================================
-      STATUS STYLING
-      ===========================================
-    */
+    /* =========================
+       STATUS STYLING
+    ========================= */
 
     function statusClass(status) {
+
       if (status === "Playing") {
         return "playing";
       }
@@ -1084,11 +1077,9 @@
       return "";
     }
 
-    /*
-      ===========================================
-      GAME CARDS
-      ===========================================
-    */
+    /* =========================
+       GAME CARDS
+    ========================= */
 
     function renderGames() {
 
@@ -1180,7 +1171,9 @@
 
         bottom.appendChild(badge);
 
-        /* ACHIEVEMENTS BUTTON */
+        /* =========================
+           ACHIEVEMENTS BUTTON
+        ========================= */
 
         const achievementButton =
           document.createElement("a");
@@ -1188,9 +1181,28 @@
         achievementButton.className =
           "achievement-button";
 
-        achievementButton.href =
-          "../Achievements/?game=" +
-          encodeURIComponent(game.title);
+        /*
+          Clair Obscur has its own dedicated page.
+
+          The other games retain their planned
+          achievement tracker links until we
+          create their pages.
+        */
+
+        if (
+          game.title === "Clair Obscur: Expedition 33"
+        ) {
+
+          achievementButton.href =
+            "Achievements/Clair-Obscur-Expedition-33/";
+
+        } else {
+
+          achievementButton.href =
+            "../Achievements/?game=" +
+            encodeURIComponent(game.title);
+
+        }
 
         achievementButton.textContent =
           "Achievements";
@@ -1219,11 +1231,9 @@
         filtered.length !== 0;
     }
 
-    /*
-      ===========================================
-      OVERALL GAME PROGRESS
-      ===========================================
-    */
+    /* =========================
+       OVERALL GAME PROGRESS
+    ========================= */
 
     function updateProgress() {
 
@@ -1279,11 +1289,9 @@
       );
     }
 
-    /*
-      ===========================================
-      SEARCH AND FILTER EVENTS
-      ===========================================
-    */
+    /* =========================
+       SEARCH AND FILTER EVENTS
+    ========================= */
 
     searchInput.addEventListener(
       "input",
@@ -1300,11 +1308,9 @@
       renderGames
     );
 
-    /*
-      ===========================================
-      INITIAL PAGE LOAD
-      ===========================================
-    */
+    /* =========================
+       INITIAL PAGE LOAD
+    ========================= */
 
     updateProgress();
     renderGames();
