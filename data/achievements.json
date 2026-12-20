@@ -20,6 +20,318 @@
         "description": "With Gustave, use a fully charged Overcharge that Breaks an enemy.",
         "date": "",
         "video": ""
+      },
+      {
+        "name": "Paint Cage",
+        "description": "Break a Paint Cage.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Weapon Upgrade",
+        "description": "Upgrade a weapon once.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Lumina",
+        "description": "Consume a Lumina point.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Curious",
+        "description": "Witness an optional scene at camp.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Expeditioner",
+        "description": "Reach level 33.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Professional",
+        "description": "Defeat a boss without taking any damage.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "A Peculiar Encounter",
+        "description": "Defeat the Mime in Lumière.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Trailbreaker",
+        "description": "Reach level 66.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Weapon Mastery",
+        "description": "Fully upgrade a weapon.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Survivor",
+        "description": "Reach level 99.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Follow The Trail",
+        "description": "Find all of the journals from prior expeditions.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Connoisseur",
+        "description": "Find all 33 music records.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Spring Meadows",
+        "description": "Find your way through Spring Meadows.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Flying Waters",
+        "description": "Find your way through Flying Waters.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Ancient Sanctuary",
+        "description": "Find your way through Ancient Sanctuary.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Gestral Village",
+        "description": "Find your way through the Gestral Village.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Esquie's Nest",
+        "description": "Find your way through Esquie's Nest.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Legend",
+        "description": "Unlock Esquie.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Stone Wave Cliffs",
+        "description": "Find your way through Stone Wave Cliffs.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Forgotten Battlefield",
+        "description": "Find your way through Forgotten Battlefield.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Expedition 33",
+        "description": "Unlock all playable characters.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Monoco's Station",
+        "description": "Find your way through Monoco's Station.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Perfection",
+        "description": "With Verso, reach Rank S.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Old Lumière",
+        "description": "Find your way through Old Lumière.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "First Axon",
+        "description": "Defeat the first Axon.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Second Axon",
+        "description": "Defeat the second Axon.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Monolith",
+        "description": "Reach the Monolith.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Perfect Flow",
+        "description": "With Lune, consume Stains 4 turns in a row.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Paintress",
+        "description": "Defeat the Paintress.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Back to Lumière",
+        "description": "Return to Lumière.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Synergy",
+        "description": "With Maelle, use Percée on a Marked enemy while in Virtuose Stance.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "The End",
+        "description": "Reach the end.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Maximisation",
+        "description": "With Sciel, consume 20 Foretell on a single target during Twilight.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Plane, Train, and Submarine",
+        "description": "Discover all of Esquie’s abilities.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Sciel",
+        "description": "Reach relationship level 7 with Sciel.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Sprong",
+        "description": "Beat Sprong.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Esquie",
+        "description": "Reach relationship level 7 with Esquie.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Lune",
+        "description": "Reach relationship level 7 with Lune.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Maelle",
+        "description": "Reach relationship level 7 with Maelle.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Monoco",
+        "description": "Reach relationship level 7 with Monoco.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Chroma Proficiency",
+        "description": "Use a level 3 Gradient Attack.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Wheel Control",
+        "description": "With Monoco, cast an Upgraded Skill 4 turns in a row.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "À On",
+        "description": "Beat the Serpenphare.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Carreau Parfait",
+        "description": "Beat the Chromatic Pétank.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Clea",
+        "description": "Beat Clea.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Noir et Blanc",
+        "description": "Solve the Painting Workshop’s mystery.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "“Endless”",
+        "description": "Reach the top of the Endless Tower.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Peace At Last",
+        "description": "Beat Simon.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Lost Gestrals",
+        "description": "Find all of the Lost Gestrals.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Gestral Games",
+        "description": "Win all of the Gestral games.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Feet Collection",
+        "description": "Acquire all of Monoco’s skills.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Aiding the Enemy",
+        "description": "Finish all of the Nevron quests.",
+        "date": "",
+        "video": ""
       }
     ]
   }
