@@ -334,5 +334,311 @@
         "video": ""
       }
     ]
+  },
+
+  "Ori and the Blind Forest": {
+    "storyCompleted": false,
+    "achievements": [
+      {
+        "name": "So Many Secrets",
+        "description": "Find your first secret",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Choices Choices",
+        "description": "Use your first ability point",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "The Journey Begins",
+        "description": "Complete the Prologue",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Marking the way",
+        "description": "Restore your first Map Stone",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "The Ancient Being",
+        "description": "Meet the Ancient Being",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Get Back Here!",
+        "description": "Discover the character in the shadows",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "A New Path",
+        "description": "Break open 5 shortcuts using the Charge Flame",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Flying Fury",
+        "description": "Kill 3 enemies without touching the ground",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Self Destruction",
+        "description": "Cause an enemy to destroy itself",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Let's be Friends",
+        "description": "Make an unexpected friend",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Rotten Inside",
+        "description": "Enter the Ginso Tree",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Halfway There",
+        "description": "Restore 50% of all Map Stones",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Run for Your Life",
+        "description": "Cleanse the Ginso Tree's Heart",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Close Call",
+        "description": "Escape a dangerous situation",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Life Saver",
+        "description": "Create 50 Soul Links",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Deadly Detonation",
+        "description": "Kill 4 enemies simultaneously using Charge Flame.",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Deadly Deflection",
+        "description": "Kill 25 enemies using Bash to reflect projectiles",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Deadly Dodge",
+        "description": "Trick 5 enemies into killing another enemy",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Obtaining Clarity",
+        "description": "Clear the haze from the Misty Woods",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Crushing Blow",
+        "description": "Crush a Ram with a Stomper",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Solid Ground",
+        "description": "Restore the winds of Nibel",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Fight to Live Another Day",
+        "description": "Have a close encounter",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Power Player",
+        "description": "Collect 200 Energy Shards",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Top of the world",
+        "description": "Climb to the top of Nibel",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Into the Fire",
+        "description": "Enter Mt. Horu",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Rekindle",
+        "description": "Fan the flames",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Airborne",
+        "description": "Double Jump 5 times consecutively without touching the ground",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Love",
+        "description": "A beloved bond",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "The Journey Ends",
+        "description": "Complete the game",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Flame Master",
+        "description": "Kill 500 enemies with Spirit Flame",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Safe and Sound",
+        "description": "Save at every Spirit Portal",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Seasoned Explorer",
+        "description": "Find 50% of all secrets",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Soul Master",
+        "description": "Earn all Efficiency Skills in the Ability Tree",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Stomp Master",
+        "description": "Kill 50 enemies with Stomp",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "World at Your Feet",
+        "description": "Restore all Map Stones",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Good Eye",
+        "description": "Find the lost corridor in the Misty Woods",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Blast Master",
+        "description": "Kill 100 enemies with Charge Flame",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Utility Master",
+        "description": "Earn all Utility Skills in the Ability Tree",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Combat Master",
+        "description": "Earn all Combat Skills in the Ability Tree",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Juggle Master",
+        "description": "Juggle a rock 5 times without it hitting the ground",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Phenom",
+        "description": "Earn all skills in the Ability Tree",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Master Guardian",
+        "description": "Collect all Health Cells",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Deadly Dash",
+        "description": "Kill 5 enemies with Charge Jump",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Powerhouse",
+        "description": "Collect all Energy Cells",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Bash Master",
+        "description": "Bash off enemies 10 times in a row without touching the ground",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Master of the Forest",
+        "description": "Visit 100% of the map",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "No Stone Unturned",
+        "description": "Find all secrets",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Supersonic",
+        "description": "Finish the game in under 3 hours",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Elite",
+        "description": "Complete the whole game without using an Ability Point",
+        "date": "",
+        "video": ""
+      },
+      {
+        "name": "Immortal",
+        "description": "Complete whole game without dying",
+        "date": "",
+        "video": ""
+      }
+    ]
   }
 }
