@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0c14">
-  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, The Parlor Council, celebrations, charity streams and special events with KlawdiaTV.">
+  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, celebrations, charity streams and special events with KlawdiaTV.">
 
   <title>Events | The Parlor</title>
 
@@ -34,7 +34,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 110px;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -315,90 +315,6 @@
     }
 
     /* =========================
-       INDIVIDUAL EVENTS
-    ========================= */
-
-    .event-section {
-      border-top: 1px solid var(--border);
-    }
-
-    .event-section:nth-of-type(even) {
-      background: rgba(255,255,255,.015);
-    }
-
-    .event-panel {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 38px;
-      background:
-        linear-gradient(
-          135deg,
-          rgba(127,9,194,.1),
-          rgba(26,35,64,.25)
-        );
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-align: center;
-    }
-
-    .event-panel h3 {
-      margin: 0 0 15px;
-      font-size: 1.4rem;
-    }
-
-    .event-panel p {
-      color: var(--muted);
-      margin: 0 auto 24px;
-      max-width: 660px;
-      font-size: .96rem;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 7px 15px;
-      margin-bottom: 22px;
-      border: 1px solid rgba(196,140,255,.35);
-      border-radius: 999px;
-      background: rgba(167,85,247,.1);
-      color: #d3a7ff;
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    /* =========================
-       COUNCIL VOTING PREVIEW
-    ========================= */
-
-    .council-features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
-      margin-top: 30px;
-      text-align: left;
-    }
-
-    .council-feature {
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    .council-feature h3 {
-      font-size: .95rem;
-      margin: 0 0 10px;
-      color: var(--purple-light);
-    }
-
-    .council-feature p {
-      font-size: .86rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* =========================
        COMMUNITY CTA
     ========================= */
 
@@ -454,8 +370,7 @@
     ========================= */
 
     @media (max-width: 900px) {
-      .event-grid,
-      .council-features {
+      .event-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -479,10 +394,6 @@
       section.content {
         padding: 65px 0;
       }
-
-      .event-panel {
-        padding: 28px 20px;
-      }
     }
 
     @media (max-width: 550px) {
@@ -490,8 +401,7 @@
         width: min(100% - 28px, 1120px);
       }
 
-      .event-grid,
-      .council-features {
+      .event-grid {
         grid-template-columns: 1fr;
       }
 
@@ -537,10 +447,10 @@
 
       <div class="nav-links">
         <a href="#events" class="active">Events</a>
-        <a href="#backlog">Backlog Adventures</a>
-        <a href="#community-gaming">Community Gaming</a>
-        <a href="#council">The Council</a>
-        <a href="#wall-of-fame">Wall of Fame</a>
+        <a href="Backlog-Adventures/">Backlog Adventures</a>
+        <a href="Community-Gaming/">Community Gaming</a>
+        <a href="The-Parlor-Council/">The Council</a>
+        <a href="Song-Competition/">Wall of Fame</a>
         <a href="https://klawdiatv.github.io/The-Parlor/">
           Main Website
         </a>
@@ -594,7 +504,7 @@
     </section>
 
     <!-- =========================
-         EVENT DIRECTORY
+         EXPLORE OUR EVENTS
     ========================= -->
 
     <section class="content" id="events">
@@ -620,448 +530,178 @@
 
         <div class="event-grid">
 
-          <!-- BACKLOG ADVENTURES -->
+          <!-- =========================
+               01 BACKLOG ADVENTURES
+          ========================= -->
 
-          <a class="event-card" href="#backlog">
+          <a class="event-card"
+             href="Backlog-Adventures/">
+
             <div class="event-number">01 / GAMING</div>
+
             <h3>Backlog Adventures</h3>
+
             <p>
               One enormous gaming library,
               an ambitious completionist,
               and a very questionable sense
               of how long games actually take.
             </p>
-            <span class="event-link">Explore Adventure &rarr;</span>
+
+            <span class="event-link">
+              Explore Adventure &rarr;
+            </span>
+
           </a>
 
-          <!-- COMMUNITY GAMING -->
+          <!-- =========================
+               02 COMMUNITY GAMING
+          ========================= -->
 
-          <a class="event-card" href="#community-gaming">
+          <a class="event-card"
+             href="Community-Gaming/">
+
             <div class="event-number">02 / COMMUNITY</div>
+
             <h3>Community Gaming</h3>
+
             <p>
               Sometimes we stop watching
               the chaos and become part of it.
               Multiplayer games and adventures
               with The Parlor community.
             </p>
-            <span class="event-link">Join the Fun &rarr;</span>
+
+            <span class="event-link">
+              Join the Fun &rarr;
+            </span>
+
           </a>
 
-          <!-- THE PARLOR COUNCIL -->
+          <!-- =========================
+               03 THE PARLOR COUNCIL
+          ========================= -->
 
-          <a class="event-card" href="#council">
-            <div class="event-number">03 / COMMUNITY DECISIONS</div>
+          <a class="event-card"
+             href="The-Parlor-Council/">
+
+            <div class="event-number">
+              03 / COMMUNITY DECISIONS
+            </div>
+
             <h3>The Parlor Council</h3>
+
             <p>
               The community gets a say,
               and I get to live with the consequences.
               Vote on future challenges,
               events and other questionable ideas.
             </p>
-            <span class="event-link">Enter the Council &rarr;</span>
+
+            <span class="event-link">
+              Enter the Council &rarr;
+            </span>
+
           </a>
 
-          <!-- BIRTHDAY STREAMS -->
+          <!-- =========================
+               04 BIRTHDAY STREAMS
+          ========================= -->
 
-          <a class="event-card" href="#birthdays">
-            <div class="event-number">04 / CELEBRATIONS</div>
+          <a class="event-card"
+             href="Birthday-Streams/">
+
+            <div class="event-number">
+              04 / CELEBRATIONS
+            </div>
+
             <h3>Birthday Streams</h3>
+
             <p>
               Birthdays, celebrations,
               unexpected challenges,
               and occasionally some
               very questionable decisions.
             </p>
-            <span class="event-link">View Celebrations &rarr;</span>
+
+            <span class="event-link">
+              View Celebrations &rarr;
+            </span>
+
           </a>
 
-          <!-- SONG COMPETITION -->
+          <!-- =========================
+               05 SONG COMPETITION
+          ========================= -->
 
-          <a class="event-card" href="#wall-of-fame">
+          <a class="event-card"
+             href="Song-Competition/">
+
             <div class="event-number">05 / MUSIC</div>
+
             <h3>Song Competition Wall of Fame</h3>
+
             <p>
               The champions, the winning songs,
               and the musical battles
               that earned their place
               in The Parlor's history.
             </p>
-            <span class="event-link">Meet the Champions &rarr;</span>
+
+            <span class="event-link">
+              Meet the Champions &rarr;
+            </span>
+
           </a>
 
-          <!-- CHARITY -->
+          <!-- =========================
+               06 CHARITY
+          ========================= -->
 
-          <a class="event-card" href="#charity">
+          <a class="event-card"
+             href="Charity/">
+
             <div class="event-number">06 / GIVING BACK</div>
+
             <h3>Charity</h3>
+
             <p>
               Because this community
               can do more than just
               laugh at my gaming skills.
               Let's make a difference together.
             </p>
-            <span class="event-link">Explore Charity &rarr;</span>
+
+            <span class="event-link">
+              Explore Charity &rarr;
+            </span>
+
           </a>
 
-          <!-- SPECIAL EVENTS -->
+          <!-- =========================
+               07 SPECIAL EVENTS
+          ========================= -->
 
-          <a class="event-card" href="#special-events">
-            <div class="event-number">07 / SPECIAL OCCASIONS</div>
+          <a class="event-card"
+             href="Special-Events/">
+
+            <div class="event-number">
+              07 / SPECIAL OCCASIONS
+            </div>
+
             <h3>Special Events</h3>
+
             <p>
               Themed streams, unusual challenges,
               community milestones,
               and whatever other ideas
               we somehow come up with.
             </p>
-            <span class="event-link">See Special Events &rarr;</span>
-          </a>
 
-        </div>
+            <span class="event-link">
+              See Special Events &rarr;
+            </span>
 
-      </div>
-    </section>
-
-    <!-- =========================
-         BACKLOG ADVENTURES
-    ========================= -->
-
-    <section class="content event-section" id="backlog">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">02 / THE BIG ADVENTURE</div>
-
-          <h2>
-            Backlog <span class="heading-purple">Adventures</span>
-          </h2>
-
-          <p>
-            Too many games. Not enough hours.
-            Absolutely no intention of stopping.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">2027 · The Backlog Adventure</span>
-
-          <h3>One Game at a Time</h3>
-
-          <p>
-            In 2027, I'm taking on the games
-            that have been patiently waiting
-            in my library. Story-driven adventures,
-            survival horror, Soulslikes and more.
-            No deadlines and no rushing.
-            Just me, my coffee, and a growing
-            collection of achievements.
-          </p>
-
-          <a class="button button-outline" href="#events">
-            Back to Events
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         COMMUNITY GAMING
-    ========================= -->
-
-    <section class="content event-section" id="community-gaming">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">03 / PLAY TOGETHER</div>
-
-          <h2>
-            Community <span class="heading-purple">Gaming</span>
-          </h2>
-
-          <p>
-            Gaming is fun. Gaming with this community?
-            That's a completely different kind of chaos.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Community Events</span>
-
-          <h3>Let's Play Together</h3>
-
-          <p>
-            Community gaming sessions where we
-            jump into multiplayer games together.
-            Whether we're cooperating, competing,
-            or accidentally sabotaging each other,
-            the goal is simple: have fun.
-          </p>
-
-          <a class="button button-primary"
-             href="https://discord.gg/GVma5WS5bu"
-             target="_blank"
-             rel="noopener noreferrer">
-            Join Our Discord
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         THE PARLOR COUNCIL
-    ========================= -->
-
-    <section class="content event-section" id="council">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">04 / THE COMMUNITY HAS SPOKEN</div>
-
-          <h2>
-            The Parlor <span class="heading-purple">Council</span>
-          </h2>
-
-          <p>
-            Where the community gets a say,
-            and I get to live with the consequences.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Coming in 2027 · The Council Is Forming</span>
-
-          <h3>Your Vote. My Problem.</h3>
-
-          <p>
-            Welcome to The Parlor Council!
-            A place where the community helps shape
-            what happens next. From gaming challenges
-            and special events to decisions I'll
-            probably regret, you'll have a chance
-            to vote and make your voice heard.
-          </p>
-
-          <p>
-            Because apparently, giving chat
-            more power sounded like a good idea.
-          </p>
-
-          <a class="button button-outline"
-             href="#events">
-            Back to Events
-          </a>
-
-        </div>
-
-        <!-- FUTURE VOTING SYSTEM PREVIEW -->
-
-        <div class="council-features">
-
-          <div class="council-feature">
-            <h3>Active Polls</h3>
-            <p>
-              Vote on upcoming gaming challenges,
-              special events and community decisions.
-            </p>
-          </div>
-
-          <div class="council-feature">
-            <h3>Voting Results</h3>
-            <p>
-              Discover which options won,
-              how the community voted,
-              and what happens next.
-            </p>
-          </div>
-
-          <div class="council-feature">
-            <h3>Decision Archive</h3>
-            <p>
-              A record of past Council decisions,
-              including the ideas that
-              probably should never have won.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         BIRTHDAY STREAMS
-    ========================= -->
-
-    <section class="content event-section" id="birthdays">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">05 / TIME TO CELEBRATE</div>
-
-          <h2>
-            Birthday <span class="heading-purple">Streams</span>
-          </h2>
-
-          <p>
-            Another year older.
-            Still making the same questionable gaming decisions.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Annual Celebrations</span>
-
-          <h3>October 14</h3>
-
-          <p>
-            Every October, we have another excuse
-            to celebrate with special activities,
-            challenges, surprises and the people
-            who make The Parlor what it is.
-          </p>
-
-          <a class="button button-outline" href="#events">
-            Back to Events
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         SONG COMPETITION
-    ========================= -->
-
-    <section class="content event-section" id="wall-of-fame">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">06 / THE CHAMPIONS</div>
-
-          <h2>
-            Song Competition<br>
-            <span class="heading-purple">Wall of Fame</span>
-          </h2>
-
-          <p>
-            Good music. Terrible arguments.
-            One winner. Eternal bragging rights.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Monthly Competition</span>
-
-          <h3>Legends of The Parlor</h3>
-
-          <p>
-            Every month, our community competes
-            with songs that fit a chosen theme.
-            We listen, vote, debate, and eventually
-            crown a winner.
-            This is where our champions
-            and their winning songs will be remembered.
-          </p>
-
-          <a class="button button-outline" href="#events">
-            Back to Events
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         CHARITY
-    ========================= -->
-
-    <section class="content event-section" id="charity">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">07 / GIVING BACK</div>
-
-          <h2>
-            Charity <span class="heading-purple">Events</span>
-          </h2>
-
-          <p>
-            A little kindness can go a long way.
-            Especially when we do it together.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Future Initiatives</span>
-
-          <h3>Doing Something Good Together</h3>
-
-          <p>
-            From fundraising streams to community
-            initiatives, this space will highlight
-            the causes we choose to support,
-            the events we organize,
-            and the difference we make together.
-          </p>
-
-          <a class="button button-outline" href="#events">
-            Back to Events
-          </a>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================
-         SPECIAL EVENTS
-    ========================= -->
-
-    <section class="content event-section" id="special-events">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">08 / THE UNEXPECTED</div>
-
-          <h2>
-            Special <span class="heading-purple">Events</span>
-          </h2>
-
-          <p>
-            Some ideas are carefully planned.
-            Others should probably have stayed ideas.
-          </p>
-        </div>
-
-        <div class="event-panel">
-
-          <span class="status">Occasional Events</span>
-
-          <h3>Expect the Unexpected</h3>
-
-          <p>
-            Community challenges, themed streams,
-            gaming experiments, seasonal celebrations
-            and other special occasions.
-            If it's unusual, exciting or slightly ridiculous,
-            it probably belongs here.
-          </p>
-
-          <a class="button button-outline" href="#events">
-            Back to Events
           </a>
 
         </div>
@@ -1082,7 +722,9 @@
 
         <h2>
           COME FOR THE GAMES.<br>
-          <span class="heading-purple">STAY FOR THE CHAOS.</span>
+          <span class="heading-purple">
+            STAY FOR THE CHAOS.
+          </span>
         </h2>
 
         <p>
@@ -1122,7 +764,8 @@
     <div class="container">
 
       <p>
-        &copy; <span id="year">2027</span> The Parlor · KlawdiaTV
+        &copy; <span id="year">2027</span>
+        The Parlor · KlawdiaTV
       </p>
 
       <p>
