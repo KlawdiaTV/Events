@@ -620,5 +620,27 @@
     {"name":"Speed Demon","description":"Complete the main story by releasing Elpis within four hours.","date":"","video":""},
     {"name":"Remarkable Agent","description":"Complete the main story on Insanity difficulty.","date":"","video":""}
   ]
+},
+"Subnautica": {
+  "storyCompleted": false,
+  "achievements": [
+    {"name":"Personal Propulsion","description":"Build a seamoth","date":"Completed","video":""},
+    {"name":"Settling in for the Long Haul","description":"Build a habitat","date":"Completed","video":""},
+    {"name":"Getting Your Feet Wet","description":"Dive for the very first time","date":"Completed","video":""},
+    {"name":"Ancient Technologies","description":"Find the Enforcement Platform","date":"","video":""},
+    {"name":"Seaside Living with an Ocean View","description":"Find the Degasi habitat on the floating island","date":"","video":""},
+    {"name":"Extinction Event Avoided","description":"Repair the Aurora reactor","date":"","video":""},
+    {"name":"40-foot Sub For One","description":"Build a cyclops","date":"","video":""},
+    {"name":"Follow the Degasi","description":"Find the Degasi habitat in the jellyshroom caves","date":"","video":""},
+    {"name":"Ordered the Prawn","description":"Build a prawn suit","date":"","video":""},
+    {"name":"Follow the Lost River","description":"Find the Disease Research Facility","date":"","video":""},
+    {"name":"Seamonsters","description":"Find the Degasi habitat in the deep grand reef","date":"","video":""},
+    {"name":"Thermal Activity","description":"Find the Thermal Plant","date":"","video":""},
+    {"name":"Fourteen Thousand Leagues Under the Sea","description":"Find the Primary Containment Facility","date":"","video":""},
+    {"name":"Optimal Health","description":"Cure the infection","date":"","video":""},
+    {"name":"Leave Only Time Capsules","description":"Create and deploy a time capsule","date":"","video":""},
+    {"name":"Go Among the Stars","description":"Launch the neptune rocket","date":"","video":""},
+    {"name":"\"Man's Best Friend\"","description":"Hatch and release a Cuddlefish","date":"","video":""}
+  ]
 }
 }
