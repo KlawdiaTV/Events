@@ -70,9 +70,7 @@
       display: none !important;
     }
 
-    /* =========================
-       HEADER
-    ========================= */
+    /* HEADER */
 
     header {
       position: sticky;
@@ -117,9 +115,7 @@
       color: var(--purple-light);
     }
 
-    /* =========================
-       HERO
-    ========================= */
+    /* HERO */
 
     .hero {
       padding: 105px 0 90px;
@@ -199,9 +195,7 @@
       background: #7f09c2;
     }
 
-    /* =========================
-       SECTIONS
-    ========================= */
+    /* SECTIONS */
 
     .section {
       padding: 85px 0;
@@ -234,9 +228,7 @@
       margin: 0;
     }
 
-    /* =========================
-       ABOUT THE ADVENTURE
-    ========================= */
+    /* ABOUT THE ADVENTURE */
 
     .intro-panel {
       max-width: 850px;
@@ -261,9 +253,7 @@
       margin-bottom: 0;
     }
 
-    /* =========================
-       PROGRESS STATS
-    ========================= */
+    /* PROGRESS STATISTICS */
 
     .stats {
       display: grid;
@@ -333,9 +323,7 @@
       color: #ffafaf;
     }
 
-    /* =========================
-       LIBRARY CONTROLS
-    ========================= */
+    /* LIBRARY CONTROLS */
 
     .controls {
       display: flex;
@@ -369,9 +357,7 @@
       color: var(--muted);
     }
 
-    /* =========================
-       GAME CARDS
-    ========================= */
+    /* GAME CARDS */
 
     .game-grid {
       display: grid;
@@ -447,15 +433,7 @@
       border-color: rgba(69,185,126,.35);
     }
 
-    .game-status.perfected {
-      background: rgba(235,185,78,.12);
-      color: #f0d48b;
-      border-color: rgba(235,185,78,.35);
-    }
-
-    /* =========================
-       ACHIEVEMENTS BUTTON
-    ========================= */
+    /* ACHIEVEMENTS BUTTON */
 
     .achievement-button {
       display: inline-flex;
@@ -487,9 +465,7 @@
       border-radius: 18px;
     }
 
-    /* =========================
-       FINAL INVITATION
-    ========================= */
+    /* FINAL INVITATION */
 
     .closing {
       text-align: center;
@@ -515,9 +491,7 @@
       max-width: 680px;
     }
 
-    /* =========================
-       FOOTER
-    ========================= */
+    /* FOOTER */
 
     footer {
       border-top: 1px solid var(--border);
@@ -536,9 +510,7 @@
       text-decoration: underline;
     }
 
-    /* =========================
-       RESPONSIVE
-    ========================= */
+    /* RESPONSIVE DESIGN */
 
     @media (max-width: 900px) {
       .game-grid {
@@ -749,17 +721,17 @@
 
           <div class="stat">
             <span class="stat-value" id="playingGames">0</span>
-            <span class="stat-label">Currently Started</span>
+            <span class="stat-label">In Progress</span>
           </div>
 
           <div class="stat">
             <span class="stat-value" id="completedGames">0</span>
-            <span class="stat-label">Story Completed</span>
+            <span class="stat-label">Completed (100%)</span>
           </div>
 
           <div class="stat">
-            <span class="stat-value" id="perfectedGames">0</span>
-            <span class="stat-label">100% Completed</span>
+            <span class="stat-value" id="completionRate">0%</span>
+            <span class="stat-label">Games Completion Rate</span>
           </div>
 
         </div>
@@ -838,9 +810,8 @@
 
             <option value="all">All Statuses</option>
             <option value="Not Started">Not Started</option>
-            <option value="Started">Started</option>
-            <option value="Completed">Story Completed</option>
-            <option value="100% Completed">100% Completed</option>
+            <option value="Started">In Progress</option>
+            <option value="Completed">Completed (100%)</option>
 
           </select>
 
@@ -930,16 +901,12 @@
       new Date().getFullYear();
 
     /*
-      ===========================================
       GAME LIBRARY
 
       All 16 games are listed below.
 
       Only games with an achievementPage
       property display an Achievements button.
-
-      Maid of Sker is now connected.
-      ===========================================
     */
 
     const games = [
@@ -974,7 +941,7 @@
         achievementPage: "Achievements/Metro-2033-Redux/"
       },
       {
-         title: "Metro: Last Light",
+        title: "Metro: Last Light",
         genre: "Horror",
         status: "Not Started",
         achievementPage: "Achievements/Metro-Last-Light/"
@@ -1036,18 +1003,24 @@
     ];
 
     /*
-      ===========================================
       ACHIEVEMENT DATABASE
 
       Located at:
       Events/data/achievements.json
 
-      Game status priority:
-      1. 100% Completed
-      2. Completed
-      3. Started
-      4. Not Started
-      ===========================================
+      Game status rules:
+
+      Completed:
+        100% of achievements unlocked.
+
+      Started:
+        At least one achievement unlocked,
+        but less than 100%.
+
+      Not Started:
+        No achievements unlocked.
+
+      storyCompleted does NOT affect status.
     */
 
     const DATA_URL = "../data/achievements.json";
@@ -1071,7 +1044,6 @@
       document.getElementById("dataMessage");
 
     /*
-      ===========================================
       AUTOMATIC GAME STATUS
     */
 
@@ -1095,13 +1067,13 @@
         );
       }).length;
 
-      if (total > 0 && completed === total) {
-        return "100% Completed";
-      }
+      // A game is Completed ONLY at 100%.
 
-      if (gameData.storyCompleted === true) {
+      if (total > 0 && completed === total) {
         return "Completed";
       }
+
+      // Some achievements unlocked = In Progress.
 
       if (completed > 0) {
         return "Started";
@@ -1111,7 +1083,6 @@
     }
 
     /*
-      ===========================================
       LOAD THE SHARED DATABASE
     */
 
@@ -1183,7 +1154,6 @@
     }
 
     /*
-      ===========================================
       STATUS COLORS
     */
 
@@ -1197,15 +1167,10 @@
         return "completed";
       }
 
-      if (status === "100% Completed") {
-        return "perfected";
-      }
-
       return "";
     }
 
     /*
-      ===========================================
       GAME CARDS
     */
 
@@ -1293,7 +1258,10 @@
           "game-status " +
           statusClass(game.status);
 
-        badge.textContent = game.status;
+        badge.textContent =
+          game.status === "Started"
+            ? "In Progress"
+            : game.status;
 
         bottom.appendChild(badge);
 
@@ -1341,8 +1309,10 @@
     }
 
     /*
-      ===========================================
       OVERALL GAME PROGRESS
+
+      Only games with ALL achievements
+      completed count as finished.
     */
 
     function updateProgress() {
@@ -1354,14 +1324,7 @@
       ).length;
 
       const completed = games.filter(
-        game =>
-          game.status === "Completed" ||
-          game.status === "100% Completed"
-      ).length;
-
-      const perfected = games.filter(
-        game =>
-          game.status === "100% Completed"
+        game => game.status === "Completed"
       ).length;
 
       const percentage = total
@@ -1381,8 +1344,8 @@
       ).textContent = completed;
 
       document.getElementById(
-        "perfectedGames"
-      ).textContent = perfected;
+        "completionRate"
+      ).textContent = percentage + "%";
 
       document.getElementById(
         "progressFill"
@@ -1401,7 +1364,6 @@
     }
 
     /*
-      ===========================================
       SEARCH AND FILTER EVENTS
     */
 
@@ -1421,7 +1383,6 @@
     );
 
     /*
-      ===========================================
       INITIAL PAGE LOAD
     */
 
