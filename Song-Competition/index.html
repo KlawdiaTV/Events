@@ -5,12 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c14">
-  <meta name="description" content="The Parlor Song Competition: upcoming battles, champions, winning songs, walk-on sounds and Spotify playlists.">
+  <meta name="description"
+        content="The Parlor Song Competition: upcoming battles, champions, winning songs, walk-on sounds and Spotify playlists.">
+
   <title>Song Competition | The Parlor</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
@@ -72,6 +76,8 @@
       color: var(--muted);
     }
 
+    /* NAVIGATION */
+
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(12,12,20,.96);
@@ -115,6 +121,8 @@
       color: var(--light);
     }
 
+    /* HERO */
+
     .hero {
       text-align: center;
       padding: 105px 0 90px;
@@ -147,6 +155,8 @@
       margin: 24px auto 0;
       font-size: .93rem;
     }
+
+    /* BUTTONS */
 
     .button-row {
       display: flex;
@@ -185,6 +195,8 @@
       color: var(--bg);
     }
 
+    /* PAGE SECTIONS */
+
     .section {
       padding: 85px 0;
     }
@@ -210,6 +222,8 @@
       color: var(--muted);
       margin: 0;
     }
+
+    /* NEXT SONG BATTLE */
 
     .event-card {
       max-width: 900px;
@@ -372,6 +386,8 @@
       margin-top: 5px;
     }
 
+    /* SPOTIFY */
+
     .playlist-section {
       padding-top: 25px;
     }
@@ -413,6 +429,8 @@
       background: var(--surface);
     }
 
+    /* FOOTER */
+
     footer {
       text-align: center;
       padding: 35px 20px;
@@ -425,6 +443,8 @@
       color: var(--light);
       text-decoration: none;
     }
+
+    /* MOBILE */
 
     @media (max-width: 700px) {
       .hero {
@@ -451,10 +471,6 @@
       .detail.full {
         grid-column: auto;
       }
-
-      .spotify-embed {
-        height: 352px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -466,14 +482,19 @@
 </head>
 
 <body>
+
+  <!-- NAVIGATION -->
+
   <header>
     <nav class="container">
+
       <a class="brand"
          href="https://klawdiatv.github.io/The-Parlor/">
         THE <span>PARLOR</span>
       </a>
 
       <div class="nav-links">
+
         <a href="https://klawdiatv.github.io/Events/">
           Events
         </a>
@@ -493,15 +514,18 @@
         <a href="https://klawdiatv.github.io/The-Parlor/">
           Main Website
         </a>
+
       </div>
     </nav>
   </header>
 
   <main>
+
     <!-- HERO -->
 
     <section class="hero">
       <div class="container">
+
         <div class="eyebrow">
           THE PARLOR · COMMUNITY EVENTS
         </div>
@@ -524,6 +548,7 @@
         </p>
 
         <div class="button-row">
+
           <a class="button button-primary"
              href="#next-battle">
             Next Song Battle
@@ -533,15 +558,19 @@
              href="#wall-of-fame">
             Meet the Champions
           </a>
+
         </div>
+
       </div>
     </section>
 
-    <!-- NEXT SONG COMPETITION -->
+    <!-- 01 / NEXT SONG BATTLE -->
 
     <section class="section section-alt" id="next-battle">
       <div class="container">
+
         <div class="section-heading">
+
           <div class="eyebrow">
             01 / COMING UP NEXT
           </div>
@@ -555,19 +584,25 @@
             opportunity to make questionable
             musical decisions.
           </p>
+
         </div>
 
         <article class="event-card" id="nextBattleCard">
-          <p class="muted">Loading next battle...</p>
+          <p class="muted">
+            Loading next battle...
+          </p>
         </article>
+
       </div>
     </section>
 
-    <!-- WALL OF FAME -->
+    <!-- 02 / WALL OF FAME -->
 
     <section class="section" id="wall-of-fame">
       <div class="container">
+
         <div class="section-heading">
+
           <div class="eyebrow">
             02 / THE CHAMPIONS
           </div>
@@ -581,16 +616,24 @@
             walk-on sound, and the themes
             they chose for the next battle.
           </p>
+
         </div>
 
         <div id="champions" class="champion-list">
-          <p class="muted">Loading champions...</p>
+          <p class="muted">
+            Loading champions...
+          </p>
         </div>
+
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
+
     <p>
       &copy; <span id="year"></span>
       The Parlor · KlawdiaTV
@@ -606,63 +649,36 @@
         Back to All Events
       </a>
     </p>
+
   </footer>
 
   <script>
-    /* =====================================
-       EDITABLE CONTENT
-       =====================================
-
-       Update the NEXT_BATTLE object whenever
-       a new Song Competition is announced.
-
-       To add a winner, copy an entry inside
-       the CHAMPIONS array and change its data.
-
-       Future version: connect to an admin panel.
-    ===================================== */
-
-const NEXT_BATTLE = {
-  theme: "Piese de miscat bucute!",
-  description:
-    "Piese dantuibile lansate intre 2016 si 2026. " +
-    "Vrem ritm, energie si melodii care te ridica de pe scaun! " +
-    "Orice gen muzical este binevenit, atata timp cat piesa " +
-    "te face sa dansezi si respecta perioada 2016–2026.",
-  date: "",
-  selectedBy: "MichaelTheMagnificient",
-  status: "To Be Announced"
-};
-
-    const CHAMPIONS = [
-      {
-        id: 1,
-
-        username: "MichaelTheMagnificient",
-
-        competitionDate: "14 December 2026",
-
-        competitionTheme:
-          "Muzica pe care suferi si plangi atunci cand consumi alcool",
-
-        winningSong: "Mockingbird",
-
-        winningArtist: "Eminem",
-
-        walkOnSound: "Ce fumalau waaaiii",
-
-        nextTheme: "Piese dantuibile (2016–2026) — Piese de miscat bucute!",
-
-        spotifyPlaylist:
-          "https://open.spotify.com/playlist/1hpWEgPIoceTIvwxUBaR4F"
-      }
-    ];
 
     /* =====================================
-       DISPLAY HELPERS
+       SUPABASE CONFIGURATION
     ===================================== */
 
-    function element(tag, className, value) {
+    // Public publishable key only.
+    // Never use a secret/service-role key.
+
+    const SONG_DB_URL =
+      "https://smuffthpcduletehvmis.supabase.co";
+
+    const SONG_DB_KEY =
+      "sb_publishable_px25_MjF01LvE8L-eqOG6Q_7iVFnv_2";
+
+    const songDb = window.supabase.createClient(
+      SONG_DB_URL,
+      SONG_DB_KEY
+    );
+
+    /* =====================================
+       HELPERS
+    ===================================== */
+
+    const $ = id => document.getElementById(id);
+
+    function make(tag, className = "", value) {
       const node = document.createElement(tag);
 
       if (className) {
@@ -676,10 +692,28 @@ const NEXT_BATTLE = {
       return node;
     }
 
-    function displayValue(value) {
-      return value && String(value).trim()
-        ? String(value).trim()
-        : "To Be Announced";
+    function shown(value) {
+      return String(value ?? "").trim() ||
+        "To Be Announced";
+    }
+
+    function dateLabel(value) {
+      if (!value) {
+        return "To Be Announced";
+      }
+
+      const date = new Date(value + "T12:00:00Z");
+
+      if (Number.isNaN(date.getTime())) {
+        return "To Be Announced";
+      }
+
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(date);
     }
 
     function spotifyId(url) {
@@ -687,6 +721,7 @@ const NEXT_BATTLE = {
         const parsed = new URL(url);
 
         if (
+          parsed.protocol !== "https:" ||
           parsed.hostname !== "open.spotify.com"
         ) {
           return null;
@@ -697,6 +732,7 @@ const NEXT_BATTLE = {
         );
 
         return match ? match[1] : null;
+
       } catch {
         return null;
       }
@@ -708,27 +744,28 @@ const NEXT_BATTLE = {
       value,
       options = {}
     ) {
-      const box = element(
+      const box = make(
         "div",
         "detail" + (options.full ? " full" : "")
       );
 
-      box.appendChild(
-        element("span", "small-label", label)
-      );
-
-      box.appendChild(
-        element(
+      box.append(
+        make(
+          "span",
+          "small-label",
+          label
+        ),
+        make(
           "div",
           "detail-value" +
             (options.highlight ? " highlight" : ""),
-          displayValue(value)
+          shown(value)
         )
       );
 
       if (options.description) {
         box.appendChild(
-          element(
+          make(
             "div",
             "detail-description",
             options.description
@@ -740,174 +777,163 @@ const NEXT_BATTLE = {
     }
 
     /* =====================================
-       NEXT BATTLE
+       NEXT SONG BATTLE
     ===================================== */
 
-    function renderNextBattle() {
-      const card = document.getElementById(
-        "nextBattleCard"
-      );
+    function renderNextBattle(next) {
+      const card = $("nextBattleCard");
 
-      card.replaceChildren();
-
-      const header = element(
+      const header = make(
         "div",
         "event-header"
       );
 
       header.append(
-        element(
+        make(
           "div",
           "eyebrow",
           "THE NEXT SONG COMPETITION"
         ),
-        element(
+        make(
           "span",
           "pill",
-          NEXT_BATTLE.status || "Upcoming"
+          next?.status || "To Be Announced"
         )
       );
 
-      card.append(
-        header,
-        element(
-          "h3",
-          "event-title",
-          displayValue(NEXT_BATTLE.theme)
-        ),
-        element(
-          "p",
-          "event-description",
-          NEXT_BATTLE.description ||
-            "The next battle theme and its rules will be announced here."
-        )
-      );
-
-      const meta = element(
-        "div",
-        "event-meta"
-      );
-
-      const dateBox = element("div");
+      const dateBox = make("div");
 
       dateBox.append(
-        element("span", "small-label", "EVENT DATE"),
-        element(
+        make(
+          "span",
+          "small-label",
+          "EVENT DATE"
+        ),
+        make(
           "div",
           "meta-value",
-          displayValue(NEXT_BATTLE.date)
+          shown(next?.event_date)
         )
       );
 
-      const winnerBox = element("div");
+      const selectedByBox = make("div");
 
-      winnerBox.append(
-        element(
+      selectedByBox.append(
+        make(
           "span",
           "small-label",
           "THEME CHOSEN BY"
         ),
-        element(
+        make(
           "div",
           "meta-value",
-          displayValue(NEXT_BATTLE.selectedBy)
+          shown(next?.selected_by)
         )
       );
 
-      meta.append(dateBox, winnerBox);
-      card.appendChild(meta);
+      const meta = make(
+        "div",
+        "event-meta"
+      );
+
+      meta.append(
+        dateBox,
+        selectedByBox
+      );
+
+      card.replaceChildren(
+        header,
+        make(
+          "h3",
+          "event-title",
+          shown(next?.theme)
+        ),
+        make(
+          "p",
+          "event-description",
+          next?.description ||
+            "The next battle theme and its rules will be announced here."
+        ),
+        meta
+      );
     }
 
     /* =====================================
-       CHAMPIONS
+       CHAMPION CARD
     ===================================== */
 
-    function renderChampions() {
-      const container =
-        document.getElementById("champions");
-
-      container.replaceChildren();
-
-      if (!CHAMPIONS.length) {
-        container.appendChild(
-          element(
-            "div",
-            "empty-state",
-            "Our first champion awaits."
-          )
-        );
-        return;
-      }
-
-      const sorted = [...CHAMPIONS].sort(
-        (a, b) => b.id - a.id
-      );
-
-      sorted.forEach(champion => {
-        container.appendChild(
-          buildChampionCard(champion)
-        );
-      });
-    }
-
-    function buildChampionCard(champion) {
-      const card = element(
+    function buildChampionCard(
+      champion,
+      championNumber
+    ) {
+      const card = make(
         "article",
         "champion-card"
       );
 
-      const top = element(
+      const top = make(
         "div",
         "champion-top"
       );
 
-      top.append(
-        element("div", "trophy", "🏆"),
-        element(
-          "div",
-          "champion-tag",
-          "SONG COMPETITION CHAMPION #" +
-            String(champion.id).padStart(3, "0")
-        )
-      );
-
-      const name = element(
+      const name = make(
         "h3",
         "champion-name"
       );
 
-      const twitchLink = element(
+      const twitchLink = make(
         "a",
         "",
         champion.username
       );
 
-      twitchLink.href =
-        "https://www.twitch.tv/" +
-        encodeURIComponent(champion.username);
+      // Check Twitch username format.
 
-      twitchLink.target = "_blank";
-      twitchLink.rel = "noopener noreferrer";
+      if (
+        /^[A-Za-z0-9_]{1,25}$/.test(
+          champion.username
+        )
+      ) {
+        twitchLink.href =
+          "https://www.twitch.tv/" +
+          encodeURIComponent(champion.username);
+
+        twitchLink.target = "_blank";
+        twitchLink.rel = "noopener noreferrer";
+      }
 
       name.appendChild(twitchLink);
 
       top.append(
+        make(
+          "div",
+          "trophy",
+          "🏆"
+        ),
+        make(
+          "div",
+          "champion-tag",
+          "SONG COMPETITION CHAMPION #" +
+            String(championNumber).padStart(3, "0")
+        ),
         name,
-        element(
+        make(
           "div",
           "champion-date",
-          displayValue(champion.competitionDate)
+          dateLabel(champion.competition_date)
         )
       );
 
       card.appendChild(top);
 
-      const body = element(
+      /* CHAMPION DETAILS */
+
+      const body = make(
         "div",
         "champion-body"
       );
 
-      const details = element(
+      const details = make(
         "div",
         "detail-grid"
       );
@@ -915,23 +941,26 @@ const NEXT_BATTLE = {
       addDetail(
         details,
         "COMPETITION THEME",
-        champion.competitionTheme,
+        champion.competition_theme,
         { full: true }
       );
+
+      const winningSong = [
+        champion.winning_artist,
+        champion.winning_song
+      ].filter(Boolean).join(" — ");
 
       addDetail(
         details,
         "WINNING SONG",
-        champion.winningArtist +
-          " — " +
-          champion.winningSong,
+        winningSong,
         { highlight: true }
       );
 
       addDetail(
         details,
         "CHAMPION'S WALK-ON SOUND",
-        champion.walkOnSound,
+        champion.walk_on_sound,
         {
           description:
             "The sound chosen by the champion."
@@ -941,7 +970,7 @@ const NEXT_BATTLE = {
       addDetail(
         details,
         "NEXT BATTLE THEME CHOSEN",
-        champion.nextTheme,
+        champion.next_theme,
         {
           full: true,
           description:
@@ -953,19 +982,19 @@ const NEXT_BATTLE = {
 
       /* SPOTIFY PLAYLIST */
 
-      const playlist = element(
+      const playlist = make(
         "div",
         "playlist-section"
       );
 
-      const heading = element(
+      const heading = make(
         "div",
         "playlist-heading"
       );
 
       heading.append(
-        element("span", "spotify-dot"),
-        element(
+        make("span", "spotify-dot"),
+        make(
           "span",
           "small-label",
           "COMPETITION SPOTIFY PLAYLIST"
@@ -975,7 +1004,7 @@ const NEXT_BATTLE = {
       playlist.appendChild(heading);
 
       const playlistId = spotifyId(
-        champion.spotifyPlaylist
+        champion.spotify_playlist
       );
 
       if (playlistId) {
@@ -986,8 +1015,7 @@ const NEXT_BATTLE = {
 
         frame.src =
           "https://open.spotify.com/embed/playlist/" +
-          playlistId +
-          "?utm_source=generator";
+          playlistId;
 
         frame.title =
           "Spotify playlist for " +
@@ -1001,29 +1029,31 @@ const NEXT_BATTLE = {
 
         playlist.appendChild(frame);
 
-        const linkWrapper = element(
+        const linkWrapper = make(
           "div",
           "playlist-link"
         );
 
-        const link = element(
+        const link = make(
           "a",
           "button",
           "Listen on Spotify"
         );
 
         link.href =
-          champion.spotifyPlaylist;
+          "https://open.spotify.com/playlist/" +
+          playlistId;
 
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
         linkWrapper.appendChild(link);
+
         playlist.appendChild(linkWrapper);
 
       } else {
         playlist.appendChild(
-          element(
+          make(
             "p",
             "muted",
             "Playlist not available yet."
@@ -1032,21 +1062,160 @@ const NEXT_BATTLE = {
       }
 
       body.appendChild(playlist);
+
       card.appendChild(body);
 
       return card;
     }
 
     /* =====================================
+       RENDER ALL CHAMPIONS
+    ===================================== */
+
+    function renderChampions(champions) {
+      const container = $("champions");
+
+      container.replaceChildren();
+
+      if (!champions.length) {
+        container.appendChild(
+          make(
+            "div",
+            "empty-state",
+            "Our first champion awaits."
+          )
+        );
+
+        return;
+      }
+
+      // Latest competition appears first.
+
+      const sorted = [...champions].sort(
+        (a, b) => {
+          const byDate =
+            (b.competition_date || "").localeCompare(
+              a.competition_date || ""
+            );
+
+          return byDate || b.id - a.id;
+        }
+      );
+
+      // Champion numbers follow chronological order,
+      // not necessarily database ID numbers.
+
+      const chronological = [...champions].sort(
+        (a, b) => {
+          const byDate =
+            (a.competition_date || "").localeCompare(
+              b.competition_date || ""
+            );
+
+          return byDate || a.id - b.id;
+        }
+      );
+
+      const championNumbers = new Map(
+        chronological.map(
+          (champion, index) => [
+            champion.id,
+            index + 1
+          ]
+        )
+      );
+
+      for (const champion of sorted) {
+        container.appendChild(
+          buildChampionCard(
+            champion,
+            championNumbers.get(champion.id)
+          )
+        );
+      }
+    }
+
+    /* =====================================
+       LOAD DATA FROM SUPABASE
+    ===================================== */
+
+    async function loadSongCompetition() {
+
+      const [
+        nextResult,
+        championResult
+      ] = await Promise.all([
+
+        songDb
+          .from("song_competition_next")
+          .select(
+            "theme,description,event_date,selected_by,status"
+          )
+          .eq("id", 1)
+          .maybeSingle(),
+
+        songDb
+          .from("song_competition_champions")
+          .select(
+            "id,username,competition_date,competition_theme,winning_song,winning_artist,walk_on_sound,next_theme,spotify_playlist"
+          )
+          .order(
+            "id",
+            { ascending: false }
+          )
+
+      ]);
+
+      if (nextResult.error) {
+        throw nextResult.error;
+      }
+
+      if (championResult.error) {
+        throw championResult.error;
+      }
+
+      renderNextBattle(
+        nextResult.data
+      );
+
+      renderChampions(
+        championResult.data || []
+      );
+    }
+
+    /* =====================================
        INITIALIZE
     ===================================== */
 
-    document.getElementById(
-      "year"
-    ).textContent = new Date().getFullYear();
+    $("year").textContent =
+      new Date().getFullYear();
 
-    renderNextBattle();
-    renderChampions();
+    loadSongCompetition().catch(error => {
+
+      console.error(
+        "Song Competition loading error:",
+        error
+      );
+
+      $("nextBattleCard").replaceChildren(
+        make(
+          "p",
+          "muted",
+          "Unable to load the next Song Battle. Please refresh the page."
+        )
+      );
+
+      $("champions").replaceChildren(
+        make(
+          "div",
+          "empty-state",
+          "Unable to load the Wall of Fame. Please refresh the page."
+        )
+      );
+
+    });
+
   </script>
+
 </body>
 </html>
