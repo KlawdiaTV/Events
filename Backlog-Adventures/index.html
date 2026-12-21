@@ -111,9 +111,10 @@
       text-decoration: none;
     }
 
-    .nav-links a:hover {
-      color: var(--purple-light);
-    }
+.nav-links a.active {
+  color: var(--purple-light);
+  font-weight: 700;
+}
 
     /* HERO */
 
@@ -593,15 +594,37 @@
         THE <span>PARLOR</span>
       </a>
 
-      <div class="nav-links">
-        <a href="../">All Events</a>
-        <a href="#about">The Adventure</a>
-        <a href="#progress">Progress</a>
-        <a href="#games">Game Library</a>
-        <a href="https://klawdiatv.github.io/The-Parlor/">
-          Main Website
-        </a>
-      </div>
+
+<div class="nav-links">
+
+  <a href="https://klawdiatv.github.io/Events/">
+    Events Main Page
+  </a>
+
+  <a href="https://klawdiatv.github.io/Events/Backlog-Adventures/">
+    Backlog Adventures
+  </a>
+
+  <a href="https://klawdiatv.github.io/Community-Games/"
+     class="active"
+     aria-current="page">
+    Community Gaming
+  </a>
+
+  <a href="https://klawdiatv.github.io/Events/The-Parlor-Council/">
+    The Council
+  </a>
+
+  <a href="https://klawdiatv.github.io/Events/Song-Competition/">
+    Wall of Fame
+  </a>
+
+  <a href="https://klawdiatv.github.io/The-Parlor/">
+    Main Website
+  </a>
+
+</div>
+
 
     </nav>
   </header>
