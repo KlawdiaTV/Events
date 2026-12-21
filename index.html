@@ -5,11 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0c14">
-  <meta name="description" content="The Parlor Events — gaming adventures, community competitions, celebrations, charity streams and special events with KlawdiaTV.">
+  <meta name="description" content="The Parlor Events — gaming adventures, community competitions and memorable moments with KlawdiaTV.">
 
   <title>Events | The Parlor</title>
 
-  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -172,6 +171,10 @@
       line-height: 1.35;
     }
 
+    /* =========================
+       BUTTONS
+    ========================= */
+
     .button-row {
       margin-top: 34px;
       display: flex;
@@ -312,6 +315,15 @@
       color: var(--purple-light);
       font-size: .82rem;
       font-weight: 800;
+    }
+
+    /* =========================
+       HIDDEN EVENT CARDS
+       Remove this rule to show them again.
+    ========================= */
+
+    .event-card[data-hidden-event] {
+      display: none;
     }
 
     /* =========================
@@ -474,7 +486,6 @@
         </a>
 
       </div>
-
     </nav>
   </header>
 
@@ -536,7 +547,8 @@
           </div>
 
           <h2>
-            Explore <span class="heading-purple">Our Events</span>
+            Explore
+            <span class="heading-purple">Our Events</span>
           </h2>
 
           <p>
@@ -556,7 +568,9 @@
           <a class="event-card"
              href="Backlog-Adventures/">
 
-            <div class="event-number">01 / GAMING</div>
+            <div class="event-number">
+              01 / GAMING
+            </div>
 
             <h3>Backlog Adventures</h3>
 
@@ -580,7 +594,9 @@
           <a class="event-card"
              href="https://klawdiatv.github.io/Community-Games/">
 
-            <div class="event-number">02 / COMMUNITY</div>
+            <div class="event-number">
+              02 / COMMUNITY
+            </div>
 
             <h3>Community Gaming</h3>
 
@@ -625,10 +641,13 @@
 
           <!-- =========================
                04 BIRTHDAY STREAMS
+               CURRENTLY HIDDEN
           ========================= -->
 
           <a class="event-card"
-             href="Birthday-Streams/">
+             href="Birthday-Streams/"
+             data-hidden-event="birthday"
+             hidden>
 
             <div class="event-number">
               04 / CELEBRATIONS
@@ -650,13 +669,16 @@
           </a>
 
           <!-- =========================
-               05 SONG COMPETITION
+               04 SONG COMPETITION
+               VISIBLE
           ========================= -->
 
           <a class="event-card"
              href="Song-Competition/">
 
-            <div class="event-number">05 / MUSIC</div>
+            <div class="event-number">
+              04 / MUSIC
+            </div>
 
             <h3>Song Competition Wall of Fame</h3>
 
@@ -675,12 +697,17 @@
 
           <!-- =========================
                06 CHARITY
+               CURRENTLY HIDDEN
           ========================= -->
 
           <a class="event-card"
-             href="Charity/">
+             href="Charity/"
+             data-hidden-event="charity"
+             hidden>
 
-            <div class="event-number">06 / GIVING BACK</div>
+            <div class="event-number">
+              06 / GIVING BACK
+            </div>
 
             <h3>Charity</h3>
 
@@ -699,10 +726,13 @@
 
           <!-- =========================
                07 SPECIAL EVENTS
+               CURRENTLY HIDDEN
           ========================= -->
 
           <a class="event-card"
-             href="Special-Events/">
+             href="Special-Events/"
+             data-hidden-event="special"
+             hidden>
 
             <div class="event-number">
               07 / SPECIAL OCCASIONS
